@@ -1,0 +1,3287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Aljabar - Kelas 6 SD 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --pink: #FF6B9D;
+  --pink-light: #FFB3D1;
+  --pink-pale: #FFF0F7;
+  --purple: #9B5DE5;
+  --purple-light: #C9A8F5;
+  --purple-pale: #F3EEFF;
+  --teal: #00C9A7;
+  --teal-light: #7EEBD9;
+  --teal-pale: #E0FBF5;
+  --yellow: #FFC300;
+  --yellow-light: #FFE57A;
+  --yellow-pale: #FFFBE6;
+  --orange: #FF8C42;
+  --blue: #4ECDC4;
+  --dark: #2D1B69;
+  --text: #3D2C8D;
+  --text-soft: #6B5CA5;
+  --white: #FFFFFF;
+  --bg: #FFF8FC;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh; /* Menghindari isu visual pada toolbar browser mobile */
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== PAGE SYSTEM ===== */
+.pages-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  min-height: 100%;
+  position: relative;
+}
+.page.active { display: flex; flex-direction: column; }
+
+/* ===== NAVIGATION ===== */
+.nav-bar {
+  position: relative; /* Berubah dari fixed agar tidak menutupi materi */
+  background: white;
+  box-shadow: 0 -4px 20px rgba(155,93,229,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px 16px;
+  z-index: 1000;
+  border-radius: 20px 20px 0 0;
+  flex-shrink: 0; /* Mencegah bar navigasi gepeng */
+}
+
+.nav-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 14px;
+  color: var(--text-soft);
+  padding: 8px 18px;
+  border-radius: 20px;
+  transition: all 0.3s;
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-btn:hover { background: var(--purple-pale); color: var(--purple); }
+.nav-btn.primary {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  font-size: 15px;
+  padding: 10px 24px;
+}
+.nav-btn.primary:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(155,93,229,0.4); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; }
+
+.page-counter {
+  font-family: 'Fredoka One', cursive;
+  font-size: 16px;
+  color: var(--text-soft);
+  text-align: center;
+}
+.progress-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--pink), var(--purple), var(--teal));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  position: fixed; top: 0; left: 0; z-index: 1001;
+}
+
+/* ===== COMMON COMPONENTS ===== */
+.page-content {
+  flex: 1;
+  /* Diperkecil karena area scroll sudah terpisah dari nav-bar */
+  padding: 20px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
+}
+
+.page-header {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  border-radius: 20px;
+  padding: 18px 22px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.page-header .header-icon { font-size: 36px; }
+.page-header h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.page-header .subtitle { font-size: 13px; opacity: 0.85; margin-top: 3px; }
+
+.badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.badge-pink { background: var(--pink); color: white; }
+.badge-purple { background: var(--purple); color: white; }
+.badge-teal { background: var(--teal); color: white; }
+.badge-yellow { background: var(--yellow); color: var(--dark); }
+.badge-orange { background: var(--orange); color: white; }
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(155,93,229,0.1);
+  border: 2px solid transparent;
+}
+.card-pink { border-color: var(--pink-light); background: var(--pink-pale); }
+.card-purple { border-color: var(--purple-light); background: var(--purple-pale); }
+.card-teal { border-color: var(--teal-light); background: var(--teal-pale); }
+.card-yellow { border-color: var(--yellow-light); background: var(--yellow-pale); }
+
+.tip-box {
+  background: linear-gradient(135deg, #fff9e6, #fff3f8);
+  border-left: 5px solid var(--yellow);
+  border-radius: 0 14px 14px 0;
+  padding: 14px 16px;
+  font-size: 14px;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.tip-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+.example-box {
+  background: white;
+  border: 2px solid var(--teal-light);
+  border-radius: 16px;
+  padding: 16px;
+  position: relative;
+}
+.example-label {
+  position: absolute; top: -12px; left: 16px;
+  background: var(--teal);
+  color: white;
+  font-size: 12px; font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+.math-display {
+  background: var(--dark);
+  color: var(--yellow);
+  border-radius: 14px;
+  padding: 16px 20px;
+  text-align: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin: 6px 0;
+}
+.math-display .katex { color: var(--yellow); font-size: 1.3em; }
+
+.step-box {
+  background: white;
+  border-radius: 14px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--purple);
+  margin: 6px 0;
+  font-size: 14px;
+}
+.step-num {
+  display: inline-block;
+  width: 24px; height: 24px;
+  background: var(--purple);
+  color: white;
+  border-radius: 50%;
+  font-weight: 900;
+  font-size: 12px;
+  text-align: center; line-height: 24px;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+/* ===== COVER PAGE ===== */
+.cover-bg {
+  background: linear-gradient(160deg, #2D1B69 0%, #9B5DE5 40%, #FF6B9D 80%, #FFC300 100%);
+  min-height: 100%; /* Menggunakan persentase dari viewport container */
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  /* Diperkecil karena area scroll sudah terpisah dari nav-bar */
+  padding: 40px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stars { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
+
+.cover-crystal {
+  margin: 20px auto;
+  filter: drop-shadow(0 10px 30px rgba(255,195,0,0.5));
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.cover-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 42px;
+  color: white;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  line-height: 1.1;
+  margin: 10px 0;
+}
+.cover-subtitle {
+  font-size: 16px;
+  color: rgba(255,255,255,0.9);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.cover-class {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 30px;
+  padding: 8px 24px;
+  color: white;
+  font-weight: 800;
+  font-size: 15px;
+  display: inline-block;
+  margin: 8px;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== QUIZ / EXERCISE ===== */
+.quiz-option {
+  background: white;
+  border: 3px solid var(--purple-light);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 8px 0;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.25s;
+  display: flex; align-items: center; gap: 12px;
+}
+.quiz-option:hover { border-color: var(--purple); background: var(--purple-pale); transform: translateX(4px); }
+.quiz-option.correct { border-color: var(--teal); background: var(--teal-pale); }
+.quiz-option.wrong { border-color: #FF4466; background: #FFF0F3; }
+.quiz-option.disabled { cursor: not-allowed; pointer-events: none; }
+
+.option-letter {
+  width: 30px; height: 30px; flex-shrink: 0;
+  background: var(--purple-light);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 14px;
+  color: var(--purple);
+  transition: all 0.25s;
+}
+.quiz-option.correct .option-letter { background: var(--teal); color: white; }
+.quiz-option.wrong .option-letter { background: #FF4466; color: white; }
+
+.feedback-box {
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 8px 0;
+  display: none;
+}
+.feedback-box.correct { background: var(--teal-pale); color: #008065; border: 2px solid var(--teal); }
+.feedback-box.wrong { background: #FFF0F3; color: #CC0033; border: 2px solid #FF4466; }
+.feedback-box.show { display: block; animation: pop 0.3s ease; }
+@keyframes pop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+.fill-input {
+  border: 3px solid var(--purple-light);
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 22px; font-weight: 900;
+  font-family: 'Fredoka One', cursive;
+  color: var(--purple);
+  text-align: center;
+  width: 120px;
+  outline: none;
+  transition: border-color 0.3s;
+  background: var(--purple-pale);
+}
+.fill-input:focus { border-color: var(--purple); }
+.fill-input.correct { border-color: var(--teal); background: var(--teal-pale); color: var(--teal); }
+.fill-input.wrong { border-color: #FF4466; background: #FFF0F3; color: #CC0033; }
+
+.check-btn {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: white;
+  border: none; border-radius: 14px;
+  padding: 12px 28px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 6px;
+}
+.check-btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(155,93,229,0.4); }
+
+/* ===== GAME ===== */
+.drag-item {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 800; font-size: 18px;
+  cursor: grab;
+  display: inline-block;
+  margin: 6px;
+  user-select: none;
+  transition: transform 0.2s;
+  font-family: 'Fredoka One', cursive;
+}
+.drag-item:active { cursor: grabbing; transform: scale(1.1); }
+
+.drop-zone {
+  min-width: 80px; min-height: 44px;
+  border: 3px dashed var(--purple-light);
+  border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900;
+  color: var(--purple-light);
+  transition: all 0.3s;
+  padding: 6px 10px;
+  background: var(--purple-pale);
+}
+.drop-zone.over { border-color: var(--purple); background: white; transform: scale(1.05); }
+.drop-zone.filled { border-color: var(--teal); background: var(--teal-pale); color: var(--teal); }
+
+/* ===== REFLECTION ===== */
+.emoji-rate {
+  display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+  margin: 10px 0;
+}
+.emoji-btn {
+  width: 60px; height: 60px;
+  background: white;
+  border: 3px solid var(--purple-light);
+  border-radius: 18px;
+  font-size: 28px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.emoji-btn:hover { transform: scale(1.2); border-color: var(--purple); }
+.emoji-btn.selected { border-color: var(--purple); background: var(--purple-pale); transform: scale(1.15); box-shadow: 0 4px 15px rgba(155,93,229,0.3); }
+
+.reflection-textarea {
+  width: 100%;
+  border: 3px solid var(--pink-light);
+  border-radius: 14px;
+  padding: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  color: var(--text);
+  background: var(--pink-pale);
+  transition: border-color 0.3s;
+}
+.reflection-textarea:focus { border-color: var(--pink); }
+
+/* ===== CERTIFICATE ===== */
+.certificate {
+  background: linear-gradient(160deg, #FFF9F0, #FFF0F7);
+  border: 4px solid var(--yellow);
+  border-radius: 24px;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cert-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 26px;
+  color: var(--purple);
+  margin: 10px 0;
+}
+.cert-stars { font-size: 28px; letter-spacing: 4px; }
+.cert-badge {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  margin: 12px auto;
+  box-shadow: 0 6px 20px rgba(255,195,0,0.4);
+  animation: glow 2s ease-in-out infinite;
+}
+@keyframes glow {
+  0%,100% { box-shadow: 0 6px 20px rgba(255,195,0,0.4); }
+  50% { box-shadow: 0 8px 30px rgba(255,195,0,0.7); }
+}
+
+/* Floating decorations */
+.deco {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0.06;
+  font-size: 60px;
+  z-index: 0;
+}
+
+/* Scrollable content wrapper */
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 10px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 400px) {
+  .cover-title { font-size: 32px; }
+  .page-content { padding: 14px 16px 40px; }
+  .math-display { font-size: 18px; }
+}
+
+.katex { font-size: 1.1em !important; }
+
+/* Fun number line */
+.number-line {
+  display: flex; align-items: center;
+  background: white;
+  border-radius: 16px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  gap: 0;
+  box-shadow: inset 0 2px 8px rgba(155,93,229,0.1);
+}
+.nl-box {
+  min-width: 44px;
+  height: 44px;
+  border: 2px solid var(--purple-light);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 16px;
+  color: var(--purple);
+  border-radius: 10px;
+  margin: 2px;
+  flex-shrink: 0;
+}
+.nl-box.highlight {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  border-color: transparent;
+}
+.nl-box.unknown {
+  background: var(--yellow);
+  color: var(--dark);
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  border-color: var(--orange);
+}
+
+/* Animated sparkle */
+@keyframes sparkle {
+  0%,100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.2) rotate(10deg); opacity: 0.8; }
+}
+.sparkle { animation: sparkle 1.5s ease-in-out infinite; display: inline-block; }
+
+/* Progress tracker sidebar */
+.score-chip {
+  position: fixed;
+  top: 16px; right: 16px;
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  color: var(--dark);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-weight: 900; font-size: 13px;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(255,195,0,0.3);
+  font-family: 'Fredoka One', cursive;
+}
+
+/* Page type labels */
+.type-label {
+  font-size: 11px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 4px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* Real world scene */
+.scene-card {
+  border-radius: 20px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Align flex */
+.flex-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-8 { gap: 8px; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+
+/* Table */
+.nice-table { width: 100%; border-collapse: collapse; border-radius: 14px; overflow: hidden; }
+.nice-table th {
+  background: var(--purple);
+  color: white;
+  padding: 10px 14px;
+  font-weight: 800; font-size: 14px;
+  text-align: left;
+}
+.nice-table td {
+  padding: 10px 14px;
+  font-size: 14px;
+  border-bottom: 2px solid var(--purple-pale);
+  background: white;
+}
+.nice-table tr:last-child td { border-bottom: none; }
+.nice-table tr:nth-child(even) td { background: var(--purple-pale); }
+
+.h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 17px;
+  color: var(--purple);
+  margin-bottom: 6px;
+}
+.body-text { font-size: 14px; line-height: 1.7; color: var(--text); }
+.big-text { font-size: 16px; line-height: 1.7; }
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" style="width:2.86%"></div>
+<div class="score-chip" id="scoreChip">⭐ 0 poin</div>
+
+<!-- Membungkus seluruh halaman di dalam viewport khusus agar terpisah dari navigasi -->
+<div class="pages-viewport" id="pagesViewport">
+
+<!-- ================= PAGE 1: COVER ================= -->
+<div class="page active" id="page-1">
+<div class="cover-bg">
+  <svg class="stars" viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="60" r="2" fill="white" opacity="0.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="370" cy="120" r="3" fill="white" opacity="0.4"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="80" cy="200" r="2" fill="#FFC300" opacity="0.6"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/></circle>
+    <circle cx="340" cy="300" r="2" fill="white" opacity="0.5"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="50" cy="400" r="3" fill="#FFB3D1" opacity="0.5"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="380" cy="500" r="2" fill="white" opacity="0.4"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="100" r="2" fill="#FFC300" opacity="0.6"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="150" cy="650" r="3" fill="white" opacity="0.4"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="320" cy="700" r="2" fill="#FFB3D1" opacity="0.5"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.4s" repeatCount="indefinite"/></circle>
+  </svg>
+
+  <!-- 3D Crystal SVG -->
+  <svg class="cover-crystal" width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+    <!-- Glow effect -->
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color:#FFC300;stop-opacity:0.4"/>
+        <stop offset="100%" style="stop-color:#FF6B9D;stop-opacity:0"/>
+      </radialGradient>
+      <filter id="blur-glow">
+        <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <circle cx="80" cy="80" r="70" fill="url(#glow)"/>
+    <!-- Crystal body - 3D effect -->
+    <!-- Back faces -->
+    <polygon points="80,10 130,55 110,130 50,130 30,55" fill="#7B3FE4" opacity="0.5"/>
+    <!-- Left face -->
+    <polygon points="80,10 30,55 50,130 80,80" fill="#C9A8F5" opacity="0.85"/>
+    <!-- Right face -->
+    <polygon points="80,10 130,55 110,130 80,80" fill="#9B5DE5" opacity="0.9"/>
+    <!-- Top cap -->
+    <polygon points="80,10 30,55 80,45 130,55" fill="#E0D0FF" opacity="0.95"/>
+    <!-- Bottom -->
+    <polygon points="50,130 80,80 110,130" fill="#6A25D9" opacity="0.7"/>
+    <!-- Center highlight -->
+    <polygon points="80,20 90,48 80,42 70,48" fill="white" opacity="0.5"/>
+    <!-- X symbol in crystal -->
+    <text x="80" y="90" text-anchor="middle" font-family="Fredoka One" font-size="32" fill="white" opacity="0.9" filter="url(#blur-glow)">x</text>
+    <!-- Sparkles -->
+    <text x="20" y="30" font-size="16" fill="#FFC300">✦</text>
+    <text x="130" y="40" font-size="12" fill="#FFB3D1">✦</text>
+    <text x="140" y="130" font-size="14" fill="#00C9A7">✦</text>
+    <text x="10" y="120" font-size="10" fill="#FFC300">✦</text>
+  </svg>
+
+  <div class="cover-title">Ajaib-nya<br>Aljabar! 🌸</div>
+  <p class="cover-subtitle">Petualangan Matematika Seru</p>
+  
+  <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:12px 0;">
+    <span class="cover-class">📚 Kelas 6 SD → SMP</span>
+    <span class="cover-class">✨ Kurikulum Merdeka</span>
+  </div>
+
+  <p style="color:rgba(255,255,255,0.8); font-size:14px; max-width:280px; line-height:1.6; margin-top:10px;">
+    35 halaman penuh warna dan keseruan!<br>
+    Siap jadi master aljabar? 💪
+  </p>
+
+  <!-- Decorative flowers -->
+  <div style="font-size:30px; margin-top:16px; letter-spacing:8px;">🌸🌺🌸</div>
+</div>
+</div>
+
+<!-- ================= PAGE 2: TUJUAN PEMBELAJARAN ================= -->
+<div class="page" id="page-2">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#9B5DE5,#FF6B9D)">
+    <div class="header-icon">🎯</div>
+    <div>
+      <div class="badge badge-yellow">Tujuan Belajar</div>
+      <h2>Yang Akan Kamu Kuasai!</h2>
+      <div class="subtitle">Setelah belajar, kamu bisa semua ini ✨</div>
+    </div>
+  </div>
+
+  <div class="card card-purple" style="text-align:center; padding:20px;">
+    <svg width="120" height="100" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bookGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#9B5DE5"/>
+          <stop offset="100%" style="stop-color:#FF6B9D"/>
+        </linearGradient>
+      </defs>
+      <!-- Book 3D -->
+      <rect x="20" y="15" width="65" height="75" rx="4" fill="url(#bookGrad)"/>
+      <rect x="18" y="12" width="65" height="75" rx="4" fill="#C9A8F5"/>
+      <rect x="22" y="16" width="55" height="65" rx="3" fill="white" opacity="0.9"/>
+      <!-- Lines in book -->
+      <line x1="30" y1="32" x2="68" y2="32" stroke="#C9A8F5" stroke-width="2" stroke-linecap="round"/>
+      <line x1="30" y1="42" x2="68" y2="42" stroke="#C9A8F5" stroke-width="2" stroke-linecap="round"/>
+      <line x1="30" y1="52" x2="55" y2="52" stroke="#C9A8F5" stroke-width="2" stroke-linecap="round"/>
+      <!-- Star on book -->
+      <text x="45" y="78" text-anchor="middle" font-size="18">⭐</text>
+      <!-- Pencil -->
+      <rect x="88" y="8" width="12" height="55" rx="3" fill="#FFC300" transform="rotate(30, 94, 35)"/>
+      <polygon points="88,63 100,63 94,78" fill="#FF8C42" transform="rotate(30, 94, 70)"/>
+      <rect x="88" y="8" width="12" height="10" rx="3 3 0 0" fill="#FFB3D1" transform="rotate(30, 94, 13)"/>
+    </svg>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <span>Setelah mempelajari bab ini, kamu akan jadi <strong>jagoan Aljabar</strong>! Ini skill penting banget buat naik SMP lho 🚀</span>
+  </div>
+
+  <!-- Goals list -->
+  <div class="card" style="padding:16px 18px;">
+    <div class="h3">🎯 Aku bisa...</div>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <span style="font-size:22px">🔤</span>
+        <div>
+          <div style="font-weight:800; font-size:14px;">Mengenal Variabel</div>
+          <div style="font-size:13px; color:var(--text-soft);">Tahu apa itu x, y, a, b dalam matematika</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <span style="font-size:22px">➕</span>
+        <div>
+          <div style="font-weight:800; font-size:14px;">Operasi Aljabar</div>
+          <div style="font-size:13px; color:var(--text-soft);">Menambah, mengurang, mengalikan, membagi bentuk aljabar</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <span style="font-size:22px">🔍</span>
+        <div>
+          <div style="font-weight:800; font-size:14px;">Mencari Nilai x</div>
+          <div style="font-size:13px; color:var(--text-soft);">Menyelesaikan persamaan sederhana kayak x + 5 = 12</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <span style="font-size:22px">🌍</span>
+        <div>
+          <div style="font-weight:800; font-size:14px;">Pakai dalam Kehidupan Nyata</div>
+          <div style="font-size:13px; color:var(--text-soft);">Gunakan aljabar untuk memecahkan masalah sehari-hari</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-pink" style="text-align:center;">
+    <div style="font-size:24px; margin-bottom:6px;">🌸✨🌺</div>
+    <div style="font-weight:800; color:var(--pink);">Motto Belajarku:</div>
+    <div style="font-size:15px; font-style:italic; color:var(--text); margin-top:4px;">"Pelan-pelan tidak apa-apa, yang penting ngerti!"</div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 3: WARM-UP ================= -->
+<div class="page" id="page-3">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FFC300,#FF8C42)">
+    <div class="header-icon">🔥</div>
+    <div>
+      <div class="badge badge-pink">Pemanasan</div>
+      <h2>Warm-Up: Tebak Angka Rahasia!</h2>
+      <div class="subtitle">Otak siap, semangat ready! ✨</div>
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="h3">🎩 Aku Punya Angka Ajaib...</div>
+    <div class="body-text" style="margin-top:8px;">
+      Aku punya angka rahasia. Kalau aku tambah <strong>7</strong>, hasilnya jadi <strong>12</strong>.<br><br>
+      Berapa angka rahasiaku? 🤔
+    </div>
+    <div style="text-align:center; margin:16px 0; font-size:40px;">
+      <span class="sparkle">🎯</span>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+    <div class="h3">Coba tebak! Isi kotak di bawah ini:</div>
+    <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin:14px 0; flex-wrap:wrap;">
+      <div class="fill-input" style="width:80px; display:flex; align-items:center; justify-content:center; border-style:dashed; font-size:28px; color:var(--purple-light); font-family:'Fredoka One',cursive;">?</div>
+      <span style="font-size:24px; font-weight:900;">+</span>
+      <div class="nl-box highlight" style="width:60px; height:50px; font-size:20px;">7</div>
+      <span style="font-size:24px; font-weight:900;">=</span>
+      <div class="nl-box" style="width:60px; height:50px; background:var(--teal); color:white; border-color:transparent; font-size:20px;">12</div>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:center; gap:10px;">
+      <input class="fill-input" id="wu-input" type="number" placeholder="?" style="width:100px;">
+      <button class="check-btn" onclick="checkWarmup()">Cek! ✓</button>
+    </div>
+    <div class="feedback-box" id="wu-feedback"></div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div>
+      <strong>Petunjuk:</strong> Kalau 3 + 7 = 10, berarti 3 adalah yang kita cari!<br>
+      Kebalikannya: 12 - 7 = ... nah itu jawabannya!
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">🌟 Tau gak?</div>
+    <div class="body-text">
+      Tadi kamu sudah <strong>berpikir seperti ilmuwan aljabar</strong>! Angka rahasia itu nanti kita kasih nama <strong>huruf</strong>, misalnya <strong style="color:var(--purple);font-family:'Fredoka One',cursive;font-size:18px;">x</strong>. Keren kan? 😄
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 4: WARM-UP GAME ================= -->
+<div class="page" id="page-4">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF6B9D,#FFC300)">
+    <div class="header-icon">🎮</div>
+    <div>
+      <div class="badge badge-purple">Mini Game</div>
+      <h2>Temukan Pasangannya!</h2>
+      <div class="subtitle">Sambungkan yang cocok 💞</div>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🎯 Instruksi:</div>
+    <div class="body-text">Pilih sebelah kiri, lalu pilih pasangannya di sebelah kanan!</div>
+  </div>
+
+  <div class="card">
+    <div id="match-game" style="display:flex; gap:12px; justify-content:space-around; flex-wrap:wrap;">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="match-left quiz-option" data-val="5" onclick="selectLeft(this)" style="padding:12px 20px; cursor:pointer; width:130px; text-align:center;">
+          ? + 3 = 8
+        </div>
+        <div class="match-left quiz-option" data-val="6" onclick="selectLeft(this)" style="padding:12px 20px; cursor:pointer; width:130px; text-align:center;">
+          ? × 2 = 12
+        </div>
+        <div class="match-left quiz-option" data-val="4" onclick="selectLeft(this)" style="padding:12px 20px; cursor:pointer; width:130px; text-align:center;">
+          ? − 1 = 3
+        </div>
+        <div class="match-left quiz-option" data-val="3" onclick="selectLeft(this)" style="padding:12px 20px; cursor:pointer; width:130px; text-align:center;">
+          10 ÷ ? = 2
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-end;">
+        <div class="match-right" data-val="6" onclick="selectRight(this)" style="background:var(--purple); color:white; border-radius:14px; padding:12px 20px; cursor:pointer; width:70px; text-align:center; font-family:'Fredoka One',cursive; font-size:22px; font-weight:900; transition:all 0.3s;">6</div>
+        <div class="match-right" data-val="3" onclick="selectRight(this)" style="background:var(--purple); color:white; border-radius:14px; padding:12px 20px; cursor:pointer; width:70px; text-align:center; font-family:'Fredoka One',cursive; font-size:22px; font-weight:900; transition:all 0.3s;">3</div>
+        <div class="match-right" data-val="5" onclick="selectRight(this)" style="background:var(--purple); color:white; border-radius:14px; padding:12px 20px; cursor:pointer; width:70px; text-align:center; font-family:'Fredoka One',cursive; font-size:22px; font-weight:900; transition:all 0.3s;">5</div>
+        <div class="match-right" data-val="4" onclick="selectRight(this)" style="background:var(--purple); color:white; border-radius:14px; padding:12px 20px; cursor:pointer; width:70px; text-align:center; font-family:'Fredoka One',cursive; font-size:22px; font-weight:900; transition:all 0.3s;">4</div>
+      </div>
+    </div>
+    <div class="feedback-box" id="match-feedback"></div>
+    <div style="text-align:center; margin-top:10px;">
+      <div id="match-score" style="font-weight:800; color:var(--teal); font-size:15px;"></div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">📝 Ingat ya!</div>
+    <div class="body-text">
+      Angka yang kita cari itu seperti <strong>"kotak misterius"</strong>. Di aljabar, kita ganti kotak itu dengan huruf: <strong style="color:var(--purple);">x</strong>, <strong style="color:var(--pink);">y</strong>, <strong style="color:var(--teal);">a</strong>, dll.
+    </div>
+    <div style="text-align:center; margin-top:12px; font-size:28px;">🎁 = <span style="color:var(--purple); font-family:'Fredoka One',cursive; font-size:32px;">x</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 5: REAL WORLD 1 ================= -->
+<div class="page" id="page-5">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#00C9A7,#4ECDC4)">
+    <div class="header-icon">🛍️</div>
+    <div>
+      <div class="badge badge-pink">Dunia Nyata</div>
+      <h2>Aljabar di Pasar & Mall!</h2>
+      <div class="subtitle">Ternyata kita udah pakai aljabar lho! 😲</div>
+    </div>
+  </div>
+
+  <div class="scene-card" style="background:linear-gradient(135deg,#E0FBF5,#FFF0F7); border:2px solid var(--teal-light);">
+    <!-- Shopping scene SVG -->
+    <svg width="100%" height="130" viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg">
+      <!-- Shelf -->
+      <rect x="10" y="80" width="320" height="10" rx="3" fill="#C9A8F5"/>
+      <!-- Cute items on shelf -->
+      <!-- Boba drink -->
+      <rect x="30" y="40" width="30" height="45" rx="5" fill="#FFB3D1"/>
+      <ellipse cx="45" cy="40" rx="15" ry="5" fill="#FF6B9D"/>
+      <circle cx="45" cy="52" r="4" fill="#9B5DE5" opacity="0.5"/>
+      <circle cx="45" cy="63" r="4" fill="#9B5DE5" opacity="0.5"/>
+      <rect x="43" y="20" width="4" height="25" rx="2" fill="white"/>
+      <!-- Cake -->
+      <rect x="95" y="50" width="40" height="35" rx="4" fill="#FFC300"/>
+      <rect x="95" y="44" width="40" height="12" rx="4" fill="white"/>
+      <circle cx="115" cy="44" r="4" fill="#FF6B9D"/>
+      <text x="115" y="72" text-anchor="middle" font-size="10" fill="white" font-weight="bold">Rp 5.000</text>
+      <!-- Accessories box -->
+      <rect x="160" y="45" width="40" height="40" rx="5" fill="#C9A8F5"/>
+      <text x="180" y="70" text-anchor="middle" font-size="18">🎀</text>
+      <!-- Notebook -->
+      <rect x="225" y="40" width="30" height="45" rx="3" fill="#9B5DE5"/>
+      <rect x="228" y="43" width="24" height="35" rx="2" fill="white"/>
+      <line x1="231" y1="52" x2="249" y2="52" stroke="#C9A8F5" stroke-width="1.5"/>
+      <line x1="231" y1="58" x2="249" y2="58" stroke="#C9A8F5" stroke-width="1.5"/>
+      <line x1="231" y1="64" x2="249" y2="64" stroke="#C9A8F5" stroke-width="1.5"/>
+      <!-- Person with ? -->
+      <circle cx="300" cy="45" r="18" fill="#FFB3D1"/>
+      <text x="300" y="52" text-anchor="middle" font-size="20">🙋‍♀️</text>
+      <rect x="283" y="63" width="34" height="18" rx="5" fill="#FFC300"/>
+      <text x="300" y="76" text-anchor="middle" font-size="11" fill="#2D1B69" font-weight="bold">Rp ???</text>
+    </svg>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="h3">📖 Situasinya Gini...</div>
+    <div class="body-text" style="margin-top:6px;">
+      Sita punya uang <strong>Rp 20.000</strong>. Dia beli kue seharga <strong>Rp 5.000</strong>. <br><br>
+      Berapa sisa uang Sita? Kita bisa tulis dengan aljabar:
+    </div>
+    <div class="math-display" style="font-size:20px; margin-top:12px;">
+      uang sisa = 20.000 − 5.000
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">🔮 Kalau Harganya Belum Kita Tahu...</div>
+    <div class="body-text">
+      Kalau harga kuenya belum kita tahu, kita sebut aja <strong style="color:var(--purple);">x</strong>.<br><br>
+      Jadi tulisannya jadi:
+    </div>
+    <div class="math-display" style="margin-top:10px;">
+      sisa = 20.000 − <span style="color:#FFB3D1;">x</span>
+    </div>
+    <div class="body-text" style="margin-top:10px;">
+      Nah, itulah <strong>aljabar</strong>! Pakai huruf buat gantiin angka yang belum diketahui 🎉
+    </div>
+  </div>
+
+  <div class="quiz-option" onclick="quickCheck(this,'A')" data-correct="true">
+    <div class="option-letter">A</div>
+    Sita beli 3 baju, tiap baju harganya sama tapi belum tau. Ini bisa jadi 3x
+  </div>
+  <div class="quiz-option" onclick="quickCheck(this,'B')" data-correct="false">
+    <div class="option-letter">B</div>
+    Aljabar cuma ada di buku pelajaran, tidak ada di kehidupan nyata
+  </div>
+  <div class="feedback-box" id="rw1-feedback"></div>
+</div>
+</div>
+
+<!-- ================= PAGE 6: REAL WORLD 2 ================= -->
+<div class="page" id="page-6">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF8C42,#FF6B9D)">
+    <div class="header-icon">🚗</div>
+    <div>
+      <div class="badge badge-teal">Dunia Nyata</div>
+      <h2>Aljabar di Perjalanan!</h2>
+      <div class="subtitle">Dari rumah ke sekolah, ada aljabarnya!</div>
+    </div>
+  </div>
+
+  <!-- Journey SVG scene -->
+  <div class="card" style="padding:0; overflow:hidden; border-radius:18px;">
+    <svg width="100%" height="140" viewBox="0 0 340 140" xmlns="http://www.w3.org/2000/svg">
+      <rect width="340" height="140" fill="#E8F4FF"/>
+      <!-- Road -->
+      <rect x="0" y="90" width="340" height="50" fill="#C8D8E8"/>
+      <line x1="0" y1="115" x2="340" y2="115" stroke="white" stroke-width="3" stroke-dasharray="20,10"/>
+      <!-- House -->
+      <rect x="20" y="55" width="50" height="40" fill="#FFB3D1"/>
+      <polygon points="20,55 70,55 45,30" fill="#FF6B9D"/>
+      <rect x="37" y="70" width="16" height="25" fill="#9B5DE5"/>
+      <text x="45" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="white">RUMAH</text>
+      <!-- School -->
+      <rect x="265" y="45" width="65" height="50" fill="#C9A8F5"/>
+      <polygon points="265,45 330,45 297,22" fill="#9B5DE5"/>
+      <rect x="281" y="62" width="16" height="25" fill="white"/>
+      <text x="297" y="40" text-anchor="middle" font-size="10" font-weight="bold" fill="white">SEKOLAH</text>
+      <!-- Dotted path with ? -->
+      <line x1="75" y1="105" x2="262" y2="105" stroke="#9B5DE5" stroke-width="3" stroke-dasharray="8,6"/>
+      <!-- Distance label -->
+      <rect x="130" y="88" width="80" height="22" rx="8" fill="#FFC300"/>
+      <text x="170" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#2D1B69">? km</text>
+      <!-- Car -->
+      <rect x="148" y="98" width="40" height="18" rx="5" fill="#9B5DE5"/>
+      <rect x="152" y="93" width="30" height="10" rx="3" fill="#C9A8F5"/>
+      <circle cx="158" cy="118" r="5" fill="#2D1B69"/>
+      <circle cx="178" cy="118" r="5" fill="#2D1B69"/>
+    </svg>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">📝 Contoh Soal Cerita</div>
+    <div class="body-text" style="margin-top:8px;">
+      Jarak dari rumah Hana ke sekolah adalah <strong>x km</strong>. Jarak dari rumah teman Hana ke sekolah adalah <strong>2 kali lebih jauh</strong>.
+    </div>
+    <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+      <div class="step-box">
+        <span class="step-num">1</span>
+        Jarak Hana = <strong style="color:var(--purple);">x km</strong>
+      </div>
+      <div class="step-box">
+        <span class="step-num">2</span>
+        Jarak teman Hana = <strong style="color:var(--pink);">2 × x = 2x km</strong>
+      </div>
+      <div class="step-box">
+        <span class="step-num">3</span>
+        Total jarak keduanya = <strong style="color:var(--teal);">x + 2x = 3x km</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">🌟</span>
+    <div>Aljabar itu seperti <strong>bahasa rahasia matematika</strong> — pakai huruf buat nulis sesuatu yang belum pasti nilainya. Keren kan?</div>
+  </div>
+
+  <div class="card card-pink" style="text-align:center;">
+    <div style="font-size:15px; font-weight:700; margin-bottom:8px;">🤔 Menurutmu, di mana lagi kita bisa pakai aljabar?</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+      <button onclick="funTag(this)" class="check-btn" style="font-size:12px; padding:8px 14px; background:linear-gradient(135deg,#FF6B9D,#FFB3D1);">💰 Uang jajan</button>
+      <button onclick="funTag(this)" class="check-btn" style="font-size:12px; padding:8px 14px; background:linear-gradient(135deg,#9B5DE5,#C9A8F5);">📱 Screen time</button>
+      <button onclick="funTag(this)" class="check-btn" style="font-size:12px; padding:8px 14px; background:linear-gradient(135deg,#00C9A7,#7EEBD9);">🍰 Resep masak</button>
+    </div>
+    <div id="funtag-feedback" style="margin-top:10px; font-size:14px; font-weight:700; color:var(--teal); display:none;">Semua benar! Aljabar ada di mana-mana! 🎉</div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 7: KONSEP - APA ITU ALJABAR ================= -->
+<div class="page" id="page-7">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#2D1B69,#9B5DE5)">
+    <div class="header-icon">📖</div>
+    <div>
+      <div class="badge badge-yellow">Konsep Dasar</div>
+      <h2>Apa Itu Aljabar?</h2>
+      <div class="subtitle">Yuk kenalan sama si Aljabar! 🤝</div>
+    </div>
+  </div>
+
+  <!-- Big concept visual -->
+  <div class="card" style="background:linear-gradient(135deg,var(--dark),#3D2C8D); padding:20px; text-align:center;">
+    <div style="font-size:13px; color:rgba(255,255,255,0.6); font-weight:700; text-transform:uppercase; letter-spacing:2px; margin-bottom:12px;">Aljabar adalah...</div>
+    <div style="font-family:'Fredoka One',cursive; font-size:22px; color:white; line-height:1.5;">
+      Bagian matematika yang<br>
+      <span style="color:var(--yellow);">memakai huruf</span> untuk<br>
+      mewakili angka yang<br>
+      <span style="color:var(--pink);">belum kita ketahui</span>
+    </div>
+    <div style="margin-top:16px; font-size:32px;">🔢 → 📝 → 💡</div>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="h3">🎁 Analogi Gampangnya:</div>
+    <div class="body-text" style="margin-top:8px;">
+      Bayangkan ada <strong>kotak kado</strong> 🎁. Di dalam kotak ada sesuatu tapi kamu belum tahu isinya. Dalam aljabar, kotak itu kita tulis sebagai huruf: 
+      <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--purple);"> x </span>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin:16px 0; font-size:32px;">
+      🎁 <span style="font-size:20px; font-weight:900; color:var(--purple);">=</span> <span style="font-family:'Fredoka One',cursive; font-size:36px; color:var(--purple);">x</span>
+    </div>
+  </div>
+
+  <!-- Example comparison -->
+  <div class="h3" style="text-align:center;">Aritmatika vs Aljabar</div>
+  <table class="nice-table">
+    <tr>
+      <th>🔢 Aritmatika</th>
+      <th>📝 Aljabar</th>
+    </tr>
+    <tr>
+      <td>3 + 5 = 8</td>
+      <td style="color:var(--purple); font-weight:800;">x + 5 = 8</td>
+    </tr>
+    <tr>
+      <td>2 × 4 = 8</td>
+      <td style="color:var(--purple); font-weight:800;">2 × n = 8</td>
+    </tr>
+    <tr>
+      <td>10 − 3 = 7</td>
+      <td style="color:var(--purple); font-weight:800;">10 − y = 7</td>
+    </tr>
+  </table>
+
+  <div class="tip-box">
+    <span class="tip-icon">🌟</span>
+    <div>
+      <strong>Fun Fact!</strong> Kata "Aljabar" (Algebra) berasal dari bahasa Arab <em>"Al-Jabr"</em> yang artinya "penyatuan kembali". Ditemukan oleh ilmuwan muslim bernama <strong>Al-Khawarizmi</strong> sekitar tahun 820 M! 🕌
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 8: VARIABEL ================= -->
+<div class="page" id="page-8">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#9B5DE5,#4ECDC4)">
+    <div class="header-icon">🔤</div>
+    <div>
+      <div class="badge badge-yellow">Konsep</div>
+      <h2>Variabel: Si Huruf Misterius</h2>
+      <div class="subtitle">Kenalan sama x, y, dan kawan-kawannya! 👋</div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">📌 Definisi Variabel</div>
+    <div class="body-text" style="margin-top:8px;">
+      <strong>Variabel</strong> adalah <em>huruf</em> yang dipakai untuk mewakili suatu <strong>nilai yang belum diketahui</strong> atau yang bisa berubah-ubah.
+    </div>
+  </div>
+
+  <!-- Visual alphabet showcase -->
+  <div class="card" style="text-align:center;">
+    <div style="font-size:13px; font-weight:800; color:var(--text-soft); margin-bottom:12px;">Semua huruf ini bisa jadi variabel! 🎉</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+      <span style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--pink); width:40px; height:40px; background:var(--pink-pale); border-radius:10px; display:flex; align-items:center; justify-content:center;">a</span>
+      <span style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--purple); width:40px; height:40px; background:var(--purple-pale); border-radius:10px; display:flex; align-items:center; justify-content:center;">b</span>
+      <span style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--teal); width:40px; height:40px; background:var(--teal-pale); border-radius:10px; display:flex; align-items:center; justify-content:center;">c</span>
+      <span style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--orange); width:40px; height:40px; background:var(--yellow-pale); border-radius:10px; display:flex; align-items:center; justify-content:center;">n</span>
+      <span style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--pink); width:40px; height:40px; background:var(--pink-pale); border-radius:10px; display:flex; align-items:center; justify-content:center;">p</span>
+      <span style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--yellow); width:40px; height:40px; background:var(--yellow-pale); border-radius:10px; display:flex; align-items:center; justify-content:center; border:2px solid var(--orange);">x</span>
+      <span style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--purple); width:40px; height:40px; background:var(--purple-pale); border-radius:10px; display:flex; align-items:center; justify-content:center;">y</span>
+      <span style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--teal); width:40px; height:40px; background:var(--teal-pale); border-radius:10px; display:flex; align-items:center; justify-content:center;">z</span>
+    </div>
+    <div style="font-size:12px; color:var(--text-soft); margin-top:8px;">Yang paling sering dipakai: <strong style="color:var(--orange);">x</strong>, <strong style="color:var(--purple);">y</strong>, <strong style="color:var(--teal);">z</strong>, <strong style="color:var(--pink);">n</strong></div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Contoh Variabel dalam Kalimat</div>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+      <div class="step-box">
+        <strong>n</strong> = jumlah apel yang kamu punya
+      </div>
+      <div class="step-box">
+        <strong>x</strong> = umur adikmu yang belum kita tahu
+      </div>
+      <div class="step-box">
+        <strong>p</strong> = harga satu buku yang dicari
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">⚠️</span>
+    <div>
+      Ingat! Variabel itu <strong>huruf</strong>, bukan huruf yang kamu suka atau huruf nama kamu. Nilainya bisa apa aja tergantung masalahnya 😊
+    </div>
+  </div>
+
+  <!-- Quick quiz -->
+  <div class="card" style="background:var(--dark); color:white; border-radius:18px; padding:18px;">
+    <div style="font-weight:800; font-size:15px; margin-bottom:12px;">💡 Mana yang merupakan variabel?</div>
+    <div class="quiz-option" onclick="quickQuiz(this,false,'v1')" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:white;">
+      <div class="option-letter" style="background:rgba(255,255,255,0.2); color:white;">A</div>
+      Angka 7
+    </div>
+    <div class="quiz-option" onclick="quickQuiz(this,true,'v1')" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:white;">
+      <div class="option-letter" style="background:rgba(255,255,255,0.2); color:white;">B</div>
+      Huruf <span style="font-family:'Fredoka One',cursive; color:var(--yellow); font-size:18px;"> n</span> yang mewakili jumlah pensil
+    </div>
+    <div class="quiz-option" onclick="quickQuiz(this,false,'v1')" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:white;">
+      <div class="option-letter" style="background:rgba(255,255,255,0.2); color:white;">C</div>
+      Kata "banyak"
+    </div>
+    <div class="feedback-box" id="v1-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 9: KOEFISIEN & KONSTANTA ================= -->
+<div class="page" id="page-9">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF6B9D,#9B5DE5)">
+    <div class="header-icon">🔢</div>
+    <div>
+      <div class="badge badge-teal">Konsep</div>
+      <h2>Koefisien & Konstanta</h2>
+      <div class="subtitle">Bedain si angka depan dan angka sendiri!</div>
+    </div>
+  </div>
+
+  <!-- Labeled expression -->
+  <div class="card" style="padding:24px; text-align:center;">
+    <div style="font-size:13px; color:var(--text-soft); font-weight:800; margin-bottom:16px;">Lihat ekspresi aljabar ini:</div>
+    <div style="font-family:'Fredoka One',cursive; font-size:44px; color:var(--dark); display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+      <span style="position:relative; display:inline-block;">
+        <span style="color:var(--pink);">3</span>
+        <span style="position:absolute; bottom:-22px; left:50%; transform:translateX(-50%); font-size:11px; font-family:'Nunito',sans-serif; color:var(--pink); font-weight:900; white-space:nowrap;">koefisien</span>
+      </span>
+      <span style="color:var(--purple);">x</span>
+      <span style="color:var(--text);">+</span>
+      <span style="position:relative; display:inline-block;">
+        <span style="color:var(--teal);">7</span>
+        <span style="position:absolute; bottom:-22px; left:50%; transform:translateX(-50%); font-size:11px; font-family:'Nunito',sans-serif; color:var(--teal); font-weight:900; white-space:nowrap;">konstanta</span>
+      </span>
+    </div>
+    <div style="margin-top:32px; font-size:14px; color:var(--text-soft);">= tiga x ditambah tujuh</div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Koefisien</div>
+    <div class="body-text">
+      <strong>Koefisien</strong> adalah angka yang menempel di depan variabel. Dia bilang "ada berapa variabel ini?"
+    </div>
+    <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+      <div style="background:white; border-radius:12px; padding:10px 16px; font-size:15px;">
+        <strong style="color:var(--pink);">3</strong><span style="color:var(--purple);">x</span> → koefisiennya <strong style="color:var(--pink);">3</strong>
+      </div>
+      <div style="background:white; border-radius:12px; padding:10px 16px; font-size:15px;">
+        <strong style="color:var(--pink);">5</strong><span style="color:var(--purple);">y</span> → koefisiennya <strong style="color:var(--pink);">5</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">🎯 Konstanta</div>
+    <div class="body-text">
+      <strong>Konstanta</strong> adalah angka yang berdiri sendiri, tidak nempel ke variabel apapun. Nilainya tetap, tidak berubah.
+    </div>
+    <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+      <div style="background:white; border-radius:12px; padding:10px 16px; font-size:15px;">
+        3x + <strong style="color:var(--teal);">7</strong> → konstantanya <strong style="color:var(--teal);">7</strong>
+      </div>
+      <div style="background:white; border-radius:12px; padding:10px 16px; font-size:15px;">
+        2n − <strong style="color:var(--teal);">4</strong> → konstantanya <strong style="color:var(--teal);">4</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Memory trick -->
+  <div class="tip-box">
+    <span class="tip-icon">🧠</span>
+    <div>
+      <strong>Cara cepat inget:</strong><br>
+      • Ko<strong style="color:var(--pink);">efisien</strong> = nempel sama huruf (efisien artinya melekat erat!)<br>
+      • Kon<strong style="color:var(--teal);">stan</strong>ta = sendiri aja, ga kemana-mana (konstan = tetap!)
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="h3">🔍 Tebak-tebakan!</div>
+    <div class="body-text">Dalam <strong>5a + 8</strong>, tentukan:</div>
+    <div style="display:flex; gap:12px; margin-top:10px; flex-wrap:wrap;">
+      <div>
+        Koefisien = <input class="fill-input" id="koe-input" type="number" placeholder="?" style="width:80px; font-size:18px; padding:8px 12px;">
+      </div>
+      <div>
+        Konstanta = <input class="fill-input" id="kon-input" type="number" placeholder="?" style="width:80px; font-size:18px; padding:8px 12px;">
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkKoeKon()" style="margin-top:10px;">Cek Jawaban!</button>
+    <div class="feedback-box" id="kk-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 10: SUKU-SUKU ================= -->
+<div class="page" id="page-10">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#00C9A7,#9B5DE5)">
+    <div class="header-icon">🌿</div>
+    <div>
+      <div class="badge badge-pink">Konsep</div>
+      <h2>Suku-suku dalam Aljabar</h2>
+      <div class="subtitle">Kenalan sama satu suku, dua suku, dan lebih!</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">📝</span>
+    <div><strong>Suku</strong> adalah bagian-bagian dalam bentuk aljabar yang dipisahkan oleh tanda <strong>+</strong> atau <strong>−</strong></div>
+  </div>
+
+  <!-- Visual breakdown -->
+  <div class="card" style="text-align:center; padding:20px;">
+    <div style="font-family:'Fredoka One',cursive; font-size:30px; margin-bottom:16px; color:var(--dark);">
+      <span style="background:var(--pink-pale); border-radius:10px; padding:4px 12px; border:2px solid var(--pink);">3x</span>
+      <span style="color:var(--text-soft); font-size:20px;"> + </span>
+      <span style="background:var(--purple-pale); border-radius:10px; padding:4px 12px; border:2px solid var(--purple);">2y</span>
+      <span style="color:var(--text-soft); font-size:20px;"> − </span>
+      <span style="background:var(--teal-pale); border-radius:10px; padding:4px 12px; border:2px solid var(--teal);">5</span>
+    </div>
+    <div style="display:flex; justify-content:center; gap:20px; font-size:12px; font-weight:800; color:var(--text-soft); flex-wrap:wrap;">
+      <span style="color:var(--pink);">↑ Suku 1</span>
+      <span style="color:var(--purple);">↑ Suku 2</span>
+      <span style="color:var(--teal);">↑ Suku 3</span>
+    </div>
+  </div>
+
+  <table class="nice-table">
+    <tr>
+      <th>Nama</th>
+      <th>Contoh</th>
+      <th>Jumlah Suku</th>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--pink);">Monomial</strong><br><span style="font-size:12px;">Satu suku</span></td>
+      <td style="font-family:'Fredoka One',cursive; color:var(--pink);">5x</td>
+      <td style="text-align:center;">1 🌸</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--purple);">Binomial</strong><br><span style="font-size:12px;">Dua suku</span></td>
+      <td style="font-family:'Fredoka One',cursive; color:var(--purple);">3a + 7</td>
+      <td style="text-align:center;">2 🌸🌸</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--teal);">Trinomial</strong><br><span style="font-size:12px;">Tiga suku</span></td>
+      <td style="font-family:'Fredoka One',cursive; color:var(--teal);">x² + 3x + 2</td>
+      <td style="text-align:center;">3 🌸🌸🌸</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--orange);">Polinomial</strong><br><span style="font-size:12px;">Banyak suku</span></td>
+      <td style="font-family:'Fredoka One',cursive; color:var(--orange);">2x + y − z + 1</td>
+      <td style="text-align:center;">4+ 🌸🌸🌸🌸</td>
+    </tr>
+  </table>
+
+  <div class="card card-yellow">
+    <div class="h3">🎯 Suku Sejenis vs Tidak Sejenis</div>
+    <div class="body-text">
+      <strong>Suku sejenis</strong> = suku yang punya variabel yang <em>sama</em>.<br>
+      <strong>Suku tidak sejenis</strong> = variabelnya berbeda.
+    </div>
+    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+      <div style="background:var(--teal-pale); border:2px solid var(--teal); border-radius:12px; padding:10px 14px; font-size:14px;">
+        ✅ <strong>3x</strong> dan <strong>5x</strong> → sejenis (sama-sama x)
+      </div>
+      <div style="background:var(--pink-pale); border:2px solid var(--pink); border-radius:12px; padding:10px 14px; font-size:14px;">
+        ❌ <strong>3x</strong> dan <strong>5y</strong> → beda jenis (x ≠ y)
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 11: PENJUMLAHAN ALJABAR ================= -->
+<div class="page" id="page-11">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FFC300,#FF8C42)">
+    <div class="header-icon">➕</div>
+    <div>
+      <div class="badge badge-purple">Operasi</div>
+      <h2>Penjumlahan Aljabar</h2>
+      <div class="subtitle">Hanya yang sejenis yang bisa dijumlahkan! ✨</div>
+    </div>
+  </div>
+
+  <!-- Visual analogy -->
+  <div class="card card-yellow">
+    <div class="h3">🍎 Analogi Buah-buahan</div>
+    <div class="body-text">
+      Bayangkan <strong>x</strong> adalah apel 🍎 dan <strong>y</strong> adalah jeruk 🍊.<br><br>
+      Kamu punya 3 apel + 2 apel = <strong>5 apel</strong> ✅<br>
+      Tapi kamu TIDAK bisa bilang 3 apel + 2 jeruk = 5 "apeljeruk" ❌<br><br>
+      Begitu juga di aljabar!
+    </div>
+    <div style="text-align:center; margin-top:10px; font-size:28px;">
+      3🍎 + 2🍎 = <span style="color:var(--teal); font-weight:900; font-size:24px;">5🍎</span><br>
+      <span style="font-size:20px; color:var(--text-soft); margin-top:6px; display:block;">3x + 2x = <span style="color:var(--teal);">5x</span></span>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">📋 Aturan Penjumlahan Aljabar</div>
+    <div class="step-box" style="margin:8px 0;"><span class="step-num">1</span> Kumpulkan <strong>suku sejenis</strong> bersama-sama</div>
+    <div class="step-box" style="margin:8px 0;"><span class="step-num">2</span> Jumlahkan hanya koefisiennya</div>
+    <div class="step-box" style="margin:8px 0;"><span class="step-num">3</span> Variabelnya tetap sama</div>
+  </div>
+
+  <!-- Visual example -->
+  <div class="example-box">
+    <div class="example-label">Contoh</div>
+    <div style="margin-top:8px;">
+      <div style="font-family:'Fredoka One',cursive; font-size:20px; text-align:center; margin:10px 0;">
+        <span style="color:var(--pink);">3x</span> + <span style="color:var(--purple);">5</span> + <span style="color:var(--pink);">2x</span> + <span style="color:var(--purple);">3</span>
+      </div>
+      <div style="font-size:13px; text-align:center; color:var(--text-soft); margin:6px 0;">↓ Kelompokkan yang sejenis</div>
+      <div style="font-family:'Fredoka One',cursive; font-size:20px; text-align:center; margin:10px 0;">
+        (<span style="color:var(--pink);">3x + 2x</span>) + (<span style="color:var(--purple);">5 + 3</span>)
+      </div>
+      <div style="font-size:13px; text-align:center; color:var(--text-soft); margin:6px 0;">↓ Jumlahkan</div>
+      <div class="math-display" style="font-size:26px;">= 5x + 8</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div><strong>Ingat!</strong> Angka tanpa huruf (konstanta) cukup dijumlahkan biasa. Angka + huruf (suku) hanya bisa dijumlah kalau hurufnya sama!</div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 12: PENGURANGAN ================= -->
+<div class="page" id="page-12">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#9B5DE5,#FF6B9D)">
+    <div class="header-icon">➖</div>
+    <div>
+      <div class="badge badge-teal">Operasi</div>
+      <h2>Pengurangan Aljabar</h2>
+      <div class="subtitle">Sama aturannya, yang sejenis aja! 🌺</div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">🎯 Aturannya Mirip Penjumlahan!</div>
+    <div class="body-text">
+      Pengurangan aljabar juga hanya boleh dilakukan pada <strong>suku sejenis</strong>. Yang berubah cuma koefisiennya, variabelnya tetap.
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-label">Contoh 1</div>
+    <div style="margin-top:8px; padding-top:6px;">
+      <div style="font-family:'Fredoka One',cursive; font-size:22px; text-align:center; margin:8px 0; color:var(--purple);">8x − 3x</div>
+      <div style="font-size:13px; color:var(--text-soft); text-align:center;">= (8 − 3)x</div>
+      <div class="math-display" style="font-size:26px; margin-top:8px;">= 5x</div>
+      <div style="font-size:13px; color:var(--text-soft); text-align:center; margin-top:8px;">Cuma koefisiennya yang dikurang, xnya tetap!</div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-label">Contoh 2 (Campuran)</div>
+    <div style="margin-top:8px; padding-top:6px;">
+      <div style="font-family:'Fredoka One',cursive; font-size:18px; text-align:center; margin:8px 0; color:var(--dark);">
+        <span style="color:var(--pink);">7x</span> + <span style="color:var(--purple);">10</span> − <span style="color:var(--pink);">3x</span> − <span style="color:var(--purple);">4</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px; margin:10px 0; font-size:14px;">
+        <div class="step-box"><span class="step-num">1</span> Kumpulkan sejenis: (<span style="color:var(--pink);">7x − 3x</span>) + (<span style="color:var(--purple);">10 − 4</span>)</div>
+        <div class="step-box"><span class="step-num">2</span> Hitung: <span style="color:var(--pink);">4x</span> + <span style="color:var(--purple);">6</span></div>
+      </div>
+      <div class="math-display">= 4x + 6</div>
+    </div>
+  </div>
+
+  <!-- Mini quiz -->
+  <div class="card card-pink">
+    <div class="h3">🌸 Kamu Coba!</div>
+    <div class="body-text">Berapakah hasil dari: <strong>10y − 4y = ?</strong></div>
+    <div style="display:flex; gap:10px; margin-top:10px; align-items:center;">
+      <input class="fill-input" id="min1-input" type="text" placeholder="?y" style="width:90px;">
+      <button class="check-btn" onclick="checkMin1()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="min1-feedback"></div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">⚠️</span>
+    <div>
+      <strong>Hati-hati!</strong> Kamu TIDAK bisa mengurangkan suku yang berbeda:<br>
+      5x − 3y <strong>≠</strong> 2 (apapun!)<br>
+      5x − 3y tetap <strong>5x − 3y</strong>, tidak bisa disederhanakan lagi.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 13: PERKALIAN ================= -->
+<div class="page" id="page-13">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#00C9A7,#FFC300)">
+    <div class="header-icon">✖️</div>
+    <div>
+      <div class="badge badge-pink">Operasi</div>
+      <h2>Perkalian Aljabar</h2>
+      <div class="subtitle">Kalikan koefisiennya, gabungkan variabelnya! 💪</div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">📋 Aturan Perkalian</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <div class="step-box"><span class="step-num">1</span> <strong>Angka × Angka</strong> = kalikan biasa</div>
+      <div class="step-box"><span class="step-num">2</span> <strong>Angka × Variabel</strong> = angka menempel di variabel</div>
+      <div class="step-box"><span class="step-num">3</span> <strong>Variabel × Variabel</strong> = gabungkan (misal x × x = x²)</div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-label">Contoh 1: Angka × Variabel</div>
+    <div style="padding-top:14px;">
+      <div style="font-family:'Fredoka One',cursive; font-size:22px; text-align:center; color:var(--dark);">3 × x = 3x</div>
+      <div style="font-size:13px; text-align:center; color:var(--text-soft); margin-top:6px;">Tiga kali x = 3x (tiga x)</div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-label">Contoh 2: Angka × Suku</div>
+    <div style="padding-top:14px;">
+      <div style="font-family:'Fredoka One',cursive; font-size:20px; text-align:center; color:var(--dark);">4 × (2x + 3)</div>
+      <div style="font-size:13px; text-align:center; color:var(--text-soft); margin:6px 0;">↓ Kalikan 4 ke setiap suku (sifat distributif)</div>
+      <div style="font-family:'Fredoka One',cursive; font-size:20px; text-align:center; color:var(--dark);">(4 × 2x) + (4 × 3)</div>
+      <div class="math-display" style="font-size:24px; margin-top:8px;">= 8x + 12</div>
+    </div>
+  </div>
+
+  <!-- Visual distributive property -->
+  <div class="card card-yellow">
+    <div class="h3">🌟 Sifat Distributif</div>
+    <div class="body-text">
+      Seperti berbagi hadiah! Kalau kamu punya 3 kotak dan setiap kotak isi 2 apel + 1 jeruk:
+    </div>
+    <div style="text-align:center; margin:12px 0; font-size:24px;">
+      3 × (2🍎 + 1🍊)<br>
+      <span style="font-size:16px; color:var(--text-soft);">= (3×2)🍎 + (3×1)🍊</span><br>
+      <span style="color:var(--teal); font-weight:800;">= 6🍎 + 3🍊</span>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Coba Sendiri!</div>
+    <div class="body-text">Berapa hasil dari: <strong>5 × (x + 2)</strong></div>
+    <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; align-items:center;">
+      <input class="fill-input" id="mul1-input" type="text" placeholder="?x + ?" style="width:120px; font-size:16px;">
+      <button class="check-btn" onclick="checkMul1()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="mul1-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 14: PEMBAGIAN ================= -->
+<div class="page" id="page-14">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#9B5DE5,#00C9A7)">
+    <div class="header-icon">➗</div>
+    <div>
+      <div class="badge badge-yellow">Operasi</div>
+      <h2>Pembagian Aljabar</h2>
+      <div class="subtitle">Bagi koefisiennya saja! Gampang kok 😊</div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">📋 Aturan Pembagian</div>
+    <div class="body-text" style="margin-top:8px;">
+      Untuk membagi bentuk aljabar dengan angka, kita <strong>bagi koefisiennya</strong> dengan angka tersebut. Variabelnya tetap.
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-label">Contoh 1: Satu Suku</div>
+    <div style="padding-top:14px; text-align:center;">
+      <div style="font-family:'Fredoka One',cursive; font-size:22px; color:var(--dark);">12x ÷ 3</div>
+      <div style="font-size:13px; color:var(--text-soft); margin:8px 0;">= (12 ÷ 3) × x</div>
+      <div class="math-display">= 4x</div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-label">Contoh 2: Dua Suku</div>
+    <div style="padding-top:14px; text-align:center;">
+      <div style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--dark);">(8x + 6) ÷ 2</div>
+      <div style="font-size:13px; color:var(--text-soft); margin:8px 0;">Bagi tiap suku dengan 2</div>
+      <div style="font-family:'Fredoka One',cursive; font-size:18px; color:var(--dark);">(8x ÷ 2) + (6 ÷ 2)</div>
+      <div class="math-display">= 4x + 3</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div>
+      <strong>Tips mudah:</strong> Pembagian itu kebalikan perkalian! Kalau 3 × 4x = 12x, maka 12x ÷ 3 = 4x. Cek balik dengan perkalian!
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Kamu Coba!</div>
+    <div class="body-text">Berapakah: <strong>15y ÷ 5</strong></div>
+    <div style="display:flex; gap:10px; margin-top:10px; align-items:center;">
+      <input class="fill-input" id="div1-input" type="text" placeholder="?" style="width:90px;">
+      <button class="check-btn" onclick="checkDiv1()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="div1-feedback"></div>
+  </div>
+
+  <!-- Summary table -->
+  <table class="nice-table" style="margin-top:8px;">
+    <tr>
+      <th>Operasi</th>
+      <th>Contoh</th>
+      <th>Hasil</th>
+    </tr>
+    <tr>
+      <td>➕ Tambah</td>
+      <td>3x + 2x</td>
+      <td style="color:var(--teal); font-weight:800;">5x</td>
+    </tr>
+    <tr>
+      <td>➖ Kurang</td>
+      <td>7x − 4x</td>
+      <td style="color:var(--teal); font-weight:800;">3x</td>
+    </tr>
+    <tr>
+      <td>✖️ Kali</td>
+      <td>3 × 4x</td>
+      <td style="color:var(--teal); font-weight:800;">12x</td>
+    </tr>
+    <tr>
+      <td>➗ Bagi</td>
+      <td>12x ÷ 3</td>
+      <td style="color:var(--teal); font-weight:800;">4x</td>
+    </tr>
+  </table>
+</div>
+</div>
+
+<!-- ================= PAGE 15: CONTOH SOAL PENJUMLAHAN ================= -->
+<div class="page" id="page-15">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FFC300,#9B5DE5)">
+    <div class="header-icon">📝</div>
+    <div>
+      <div class="badge badge-pink">Contoh Soal</div>
+      <h2>Yuk Latihan Tambah-Tambah!</h2>
+      <div class="subtitle">Perhatikan langkah-langkahnya ya! 👀</div>
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="h3">📌 Soal:</div>
+    <div class="body-text" style="margin-top:6px;">
+      Sederhanakan: <span style="font-family:'Fredoka One',cursive; font-size:18px; color:var(--purple);">4x + 3y + 2x + y</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="h3">🔍 Penyelesaian Langkah demi Langkah:</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <div class="step-box">
+        <span class="step-num">1</span>
+        Identifikasi suku sejenis:<br>
+        • Suku <strong style="color:var(--pink);">x</strong>: 4x dan 2x<br>
+        • Suku <strong style="color:var(--purple);">y</strong>: 3y dan y
+      </div>
+      <div class="step-box">
+        <span class="step-num">2</span>
+        Kelompokkan:<br>
+        (<strong style="color:var(--pink);">4x + 2x</strong>) + (<strong style="color:var(--purple);">3y + y</strong>)
+      </div>
+      <div class="step-box">
+        <span class="step-num">3</span>
+        Jumlahkan koefisiennya:<br>
+        (<strong style="color:var(--pink);">4+2</strong>)x + (<strong style="color:var(--purple);">3+1</strong>)y
+      </div>
+    </div>
+    <div class="math-display" style="margin-top:12px; font-size:28px;">
+      = 6x + 4y ✨
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">🌟</span>
+    <div>
+      <strong>Catatan:</strong> y sama dengan 1y (koefisiennya 1, tapi biasanya tidak ditulis 1).<br>
+      Jadi 3y + y = 3y + 1y = 4y
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Latihan Cepat!</div>
+    <div class="body-text">Sederhanakan: <strong>5a + 3b + 2a + 4b</strong></div>
+    <div style="display:flex; gap:10px; margin-top:10px; align-items:center; flex-wrap:wrap;">
+      <input class="fill-input" id="ex1-input" type="text" placeholder="?a + ?b" style="width:130px; font-size:15px;">
+      <button class="check-btn" onclick="checkEx1()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="ex1-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 16: CONTOH SOAL PENGURANGAN ================= -->
+<div class="page" id="page-16">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF6B9D,#FF8C42)">
+    <div class="header-icon">📝</div>
+    <div>
+      <div class="badge badge-purple">Contoh Soal</div>
+      <h2>Contoh Soal Pengurangan!</h2>
+      <div class="subtitle">Ikuti langkahnya pelan-pelan ya! 🐢→🐇</div>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">📌 Soal:</div>
+    <div class="body-text">
+      Sederhanakan: <span style="font-family:'Fredoka One',cursive; font-size:18px; color:var(--purple);">(8x + 5) − (3x + 2)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="h3">🔍 Penyelesaian:</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <div class="step-box">
+        <span class="step-num">1</span>
+        Buka kurungnya — tanda minus depan kurung mengubah semua tanda di dalam!<br>
+        8x + 5 − <strong style="color:var(--pink);">3x − 2</strong>
+        <div style="font-size:12px; color:var(--text-soft); margin-top:4px;">⚠️ −(3x + 2) → −3x − 2 (tanda berubah!)</div>
+      </div>
+      <div class="step-box">
+        <span class="step-num">2</span>
+        Kelompokkan suku sejenis:<br>
+        (<strong style="color:var(--purple);">8x − 3x</strong>) + (<strong style="color:var(--teal);">5 − 2</strong>)
+      </div>
+      <div class="step-box">
+        <span class="step-num">3</span>
+        Hitung:<br>
+        <strong style="color:var(--purple);">5x</strong> + <strong style="color:var(--teal);">3</strong>
+      </div>
+    </div>
+    <div class="math-display" style="margin-top:12px; font-size:28px;">= 5x + 3 ✨</div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">⚠️</span>
+    <div>
+      <strong>PENTING!</strong> Kalau ada tanda <strong>minus (−)</strong> di depan kurung, semua tanda di dalam kurung <strong>berubah</strong>:<br>
+      + jadi − , dan − jadi +
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">🎯 Coba Kamu!</div>
+    <div class="body-text">Sederhanakan: <strong>(10n + 8) − (4n + 3)</strong></div>
+    <div style="display:flex; gap:10px; margin-top:10px; align-items:center; flex-wrap:wrap;">
+      <input class="fill-input" id="ex2-input" type="text" placeholder="?n + ?" style="width:120px; font-size:15px;">
+      <button class="check-btn" onclick="checkEx2()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="ex2-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 17: CONTOH SOAL PERKALIAN ================= -->
+<div class="page" id="page-17">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#00C9A7,#9B5DE5)">
+    <div class="header-icon">📝</div>
+    <div>
+      <div class="badge badge-yellow">Contoh Soal</div>
+      <h2>Contoh Soal Perkalian!</h2>
+      <div class="subtitle">Distributif itu superpower aljabar! 💥</div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">📌 Soal:</div>
+    <div class="body-text">
+      Hitunglah: <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--purple);">3(2x + 4y − 1)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="h3">🔍 Penyelesaian:</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <div class="step-box">
+        <span class="step-num">1</span>
+        Kalikan 3 ke <strong>setiap suku</strong>:<br>
+        (3 × 2x) + (3 × 4y) + (3 × −1)
+      </div>
+      <div class="step-box">
+        <span class="step-num">2</span>
+        Hitung masing-masing:<br>
+        <span style="color:var(--pink);">6x</span> + <span style="color:var(--purple);">12y</span> + <span style="color:var(--teal);">(−3)</span>
+      </div>
+    </div>
+    <div class="math-display" style="margin-top:12px;">= 6x + 12y − 3 ✨</div>
+  </div>
+
+  <!-- Visual grid method -->
+  <div class="card card-yellow">
+    <div class="h3">🎨 Cara Visual (Metode Grid)</div>
+    <div class="body-text" style="margin-bottom:10px;">Bayangkan ini seperti mengisi kotak:</div>
+    <table class="nice-table">
+      <tr>
+        <th style="text-align:center;">×</th>
+        <th style="color:var(--pink); text-align:center;">2x</th>
+        <th style="color:var(--purple); text-align:center;">4y</th>
+        <th style="color:var(--teal); text-align:center;">−1</th>
+      </tr>
+      <tr>
+        <td style="font-weight:900; text-align:center; background:var(--yellow-pale);">3</td>
+        <td style="text-align:center; color:var(--pink); font-weight:800;">6x</td>
+        <td style="text-align:center; color:var(--purple); font-weight:800;">12y</td>
+        <td style="text-align:center; color:var(--teal); font-weight:800;">−3</td>
+      </tr>
+    </table>
+    <div style="text-align:center; margin-top:10px; font-weight:800; color:var(--dark);">
+      Hasilnya: 6x + 12y − 3 ✅
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Giliran Kamu!</div>
+    <div class="body-text">Hitunglah: <strong>2(3a + 5)</strong></div>
+    <div style="display:flex; gap:10px; margin-top:10px; align-items:center; flex-wrap:wrap;">
+      <input class="fill-input" id="ex3-input" type="text" placeholder="?a + ?" style="width:120px; font-size:15px;">
+      <button class="check-btn" onclick="checkEx3()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="ex3-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 18: CONTOH SOAL PEMBAGIAN ================= -->
+<div class="page" id="page-18">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF8C42,#FFC300)">
+    <div class="header-icon">📝</div>
+    <div>
+      <div class="badge badge-purple">Contoh Soal</div>
+      <h2>Contoh Soal Pembagian!</h2>
+      <div class="subtitle">Kebalikan dari perkalian! 🔄</div>
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="h3">📌 Soal:</div>
+    <div class="body-text">
+      Sederhanakan: <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--purple);">(12x + 9) ÷ 3</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="h3">🔍 Penyelesaian:</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <div class="step-box">
+        <span class="step-num">1</span>
+        Bagi <strong>setiap suku</strong> dengan 3:<br>
+        (12x ÷ 3) + (9 ÷ 3)
+      </div>
+      <div class="step-box">
+        <span class="step-num">2</span>
+        Hitung:<br>
+        <strong style="color:var(--purple);">4x</strong> + <strong style="color:var(--teal);">3</strong>
+      </div>
+    </div>
+    <div class="math-display" style="margin-top:12px;">= 4x + 3 ✨</div>
+  </div>
+
+  <!-- Check with multiplication -->
+  <div class="card card-teal">
+    <div class="h3">✅ Cara Cek Jawaban</div>
+    <div class="body-text">
+      Cek: <strong>3 × (4x + 3)</strong> harus sama dengan <strong>12x + 9</strong>
+    </div>
+    <div style="margin-top:10px;">
+      <div class="step-box">3 × 4x = 12x ✅</div>
+      <div class="step-box">3 × 3 = 9 ✅</div>
+    </div>
+    <div style="text-align:center; margin-top:10px; font-weight:800; color:var(--teal);">
+      Benar! 12x + 9 = 12x + 9 🎉
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Coba Kamu!</div>
+    <div class="body-text">Sederhanakan: <strong>(20y + 15) ÷ 5</strong></div>
+    <div style="display:flex; gap:10px; margin-top:10px; align-items:center; flex-wrap:wrap;">
+      <input class="fill-input" id="ex4-input" type="text" placeholder="?y + ?" style="width:120px; font-size:15px;">
+      <button class="check-btn" onclick="checkEx4()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="ex4-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 19: CONTOH SOAL CAMPURAN ================= -->
+<div class="page" id="page-19">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#2D1B69,#FF6B9D)">
+    <div class="header-icon">🌈</div>
+    <div>
+      <div class="badge badge-teal">Contoh Soal</div>
+      <h2>Soal Campuran Seru!</h2>
+      <div class="subtitle">Mix semua operasi sekaligus! 🎊</div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">📌 Soal Cerita:</div>
+    <div class="body-text" style="margin-top:6px;">
+      Nina punya <strong>3x + 2</strong> permen. Kakaknya memberikan <strong>x + 5</strong> permen lagi. Tapi adiknya mengambil <strong>2x</strong> permen. Berapa total permen Nina sekarang?
+    </div>
+  </div>
+
+  <!-- Cute candy illustration -->
+  <div style="text-align:center; font-size:32px; margin:8px 0;">
+    🍬🍭🍫🍬🍭
+  </div>
+
+  <div class="card">
+    <div class="h3">🔍 Penyelesaian:</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <div class="step-box">
+        <span class="step-num">1</span>
+        Tulis persamaannya:<br>
+        (3x + 2) + (x + 5) − 2x
+      </div>
+      <div class="step-box">
+        <span class="step-num">2</span>
+        Hilangkan kurung:<br>
+        3x + 2 + x + 5 − 2x
+      </div>
+      <div class="step-box">
+        <span class="step-num">3</span>
+        Kelompokkan suku sejenis:<br>
+        (<span style="color:var(--pink);">3x + x − 2x</span>) + (<span style="color:var(--teal);">2 + 5</span>)
+      </div>
+      <div class="step-box">
+        <span class="step-num">4</span>
+        Hitung:<br>
+        <span style="color:var(--pink);">2x</span> + <span style="color:var(--teal);">7</span>
+      </div>
+    </div>
+    <div class="math-display" style="margin-top:12px;">Nina punya 2x + 7 permen 🍬</div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">🌟</span>
+    <div>
+      <strong>Urutannya:</strong> buka kurung → kelompokkan sejenis → hitung. Selalu begini!
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 20: LATIHAN SOAL 1 ================= -->
+<div class="page" id="page-20">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF6B9D,#9B5DE5)">
+    <div class="header-icon">✏️</div>
+    <div>
+      <div class="badge badge-yellow">Latihan 1</div>
+      <h2>Waktu Latihan! Yuk Coba!</h2>
+      <div class="subtitle">Santai aja, tidak ada yang menghukum kalau salah 😊</div>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div style="font-size:13px; font-weight:800; color:var(--pink); margin-bottom:4px;">SOAL 1 dari 4</div>
+    <div class="body-text">Sederhanakan: <span style="font-family:'Fredoka One',cursive; font-size:18px; color:var(--purple);">6x + 3 + 2x + 5</span></div>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'A','L1Q1')" data-qid="L1Q1" data-val="A">
+    <div class="option-letter">A</div> 8x + 3
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'B','L1Q1')" data-qid="L1Q1" data-val="B">
+    <div class="option-letter">B</div> <span style="font-weight:900; color:var(--teal);">8x + 8</span>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'C','L1Q1')" data-qid="L1Q1" data-val="C">
+    <div class="option-letter">C</div> 6x + 8
+  </div>
+  <div class="feedback-box" id="L1Q1-feedback"></div>
+
+  <div class="card card-teal" style="margin-top:8px;">
+    <div style="font-size:13px; font-weight:800; color:var(--teal); margin-bottom:4px;">SOAL 2 dari 4</div>
+    <div class="body-text">Hasil dari <strong>9n − 4n</strong> adalah...</div>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'A','L1Q2')" data-qid="L1Q2" data-val="A">
+    <div class="option-letter">A</div> 4n
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'B','L1Q2')" data-qid="L1Q2" data-val="B">
+    <div class="option-letter">B</div> <span style="font-weight:900; color:var(--teal);">5n</span>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'C','L1Q2')" data-qid="L1Q2" data-val="C">
+    <div class="option-letter">C</div> 13n
+  </div>
+  <div class="feedback-box" id="L1Q2-feedback"></div>
+
+  <div style="text-align:center; margin-top:8px; font-size:13px; color:var(--text-soft); font-weight:700;">
+    Jawab semua soal untuk dapat poin bonus! ⭐
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 21: LATIHAN SOAL 2 ================= -->
+<div class="page" id="page-21">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#00C9A7,#FFC300)">
+    <div class="header-icon">✏️</div>
+    <div>
+      <div class="badge badge-pink">Latihan 2</div>
+      <h2>Lanjut Latihan Lagi!</h2>
+      <div class="subtitle">Kamu sudah hebat sampai sini! 🌸</div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div style="font-size:13px; font-weight:800; color:var(--teal); margin-bottom:4px;">SOAL 3 dari 6</div>
+    <div class="body-text">Hasil dari <strong>4(3x + 2)</strong> adalah...</div>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'A','L2Q1')" data-qid="L2Q1" data-val="A">
+    <div class="option-letter">A</div> 12x + 2
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'B','L2Q1')" data-qid="L2Q1" data-val="B">
+    <div class="option-letter">B</div> <span style="font-weight:900; color:var(--teal);">12x + 8</span>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'C','L2Q1')" data-qid="L2Q1" data-val="C">
+    <div class="option-letter">C</div> 7x + 6
+  </div>
+  <div class="feedback-box" id="L2Q1-feedback"></div>
+
+  <div class="card card-yellow" style="margin-top:8px;">
+    <div style="font-size:13px; font-weight:800; color:var(--orange); margin-bottom:4px;">SOAL 4 dari 6</div>
+    <div class="body-text">Dalam <strong>7p − 3</strong>, koefisien variabel p adalah...</div>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'A','L2Q2')" data-qid="L2Q2" data-val="A">
+    <div class="option-letter">A</div> 3
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'B','L2Q2')" data-qid="L2Q2" data-val="B">
+    <div class="option-letter">B</div> <span style="font-weight:900; color:var(--teal);">7</span>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'C','L2Q2')" data-qid="L2Q2" data-val="C">
+    <div class="option-letter">C</div> p
+  </div>
+  <div class="feedback-box" id="L2Q2-feedback"></div>
+
+  <div class="tip-box" style="margin-top:8px;">
+    <span class="tip-icon">💪</span>
+    <div>Kalau bingung, baca lagi halamannya, terus kembali coba lagi. Tidak apa-apa! 😊</div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 22: LATIHAN SOAL 3 ================= -->
+<div class="page" id="page-22">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#9B5DE5,#FF8C42)">
+    <div class="header-icon">✏️</div>
+    <div>
+      <div class="badge badge-teal">Latihan 3</div>
+      <h2>Soal Cerita Nih!</h2>
+      <div class="subtitle">Baca pelan-pelan, terus bayangkan! 🌺</div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <div style="font-size:13px; font-weight:800; color:var(--purple); margin-bottom:4px;">SOAL 5 dari 6</div>
+    <div class="body-text">
+      🛒 Ibu membeli <strong>2x kg</strong> apel dan <strong>3x kg</strong> jeruk. Total buah yang dibeli ibu adalah...
+    </div>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'A','L3Q1')" data-qid="L3Q1" data-val="A">
+    <div class="option-letter">A</div> 6x² kg
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'B','L3Q1')" data-qid="L3Q1" data-val="B">
+    <div class="option-letter">B</div> <span style="font-weight:900; color:var(--teal);">5x kg</span>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'C','L3Q1')" data-qid="L3Q1" data-val="C">
+    <div class="option-letter">C</div> x + 5 kg
+  </div>
+  <div class="feedback-box" id="L3Q1-feedback"></div>
+
+  <div class="card card-pink" style="margin-top:8px;">
+    <div style="font-size:13px; font-weight:800; color:var(--pink); margin-bottom:4px;">SOAL 6 dari 6</div>
+    <div class="body-text">
+      📏 Pita Dina panjangnya <strong>(10a − 4)</strong> cm. Pita ini dibagi sama rata menjadi <strong>2</strong> bagian. Panjang tiap bagian adalah...
+    </div>
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'A','L3Q2')" data-qid="L3Q2" data-val="A">
+    <div class="option-letter">A</div> 8a − 4 cm
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'B','L3Q2')" data-qid="L3Q2" data-val="B">
+    <div class="option-letter">B</div> 10a − 2 cm
+  </div>
+  <div class="quiz-option" onclick="ansQuiz(this,'C','L3Q2')" data-qid="L3Q2" data-val="C">
+    <div class="option-letter">C</div> <span style="font-weight:900; color:var(--teal);">5a − 2 cm</span>
+  </div>
+  <div class="feedback-box" id="L3Q2-feedback"></div>
+</div>
+</div>
+
+<!-- ================= PAGE 23: MINI QUIZ ================= -->
+<div class="page" id="page-23">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FFC300,#FF6B9D)">
+    <div class="header-icon">🏆</div>
+    <div>
+      <div class="badge badge-purple">Mini Quiz</div>
+      <h2>Tantangan Bintang!</h2>
+      <div class="subtitle">Kumpulkan semua bintang kamu! ⭐⭐⭐</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; font-size:36px; margin:8px 0;" id="star-display">⭐⭐⭐</div>
+  <div style="text-align:center; font-weight:800; color:var(--text-soft); font-size:14px; margin-bottom:8px;">
+    Skor: <span id="quiz-score-display" style="color:var(--purple); font-size:18px;">0</span> / 3
+  </div>
+
+  <div class="card" style="border:3px solid var(--yellow);">
+    <div style="font-weight:800; font-size:14px; color:var(--orange); margin-bottom:8px;">❓ Soal Bintang 1</div>
+    <div class="body-text">Manakah yang merupakan monomial?</div>
+    <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+      <div class="quiz-option" onclick="starQuiz(this,'A','SQ1',true)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">A</div> 7x
+      </div>
+      <div class="quiz-option" onclick="starQuiz(this,'B','SQ1',false)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">B</div> 3x + 2
+      </div>
+      <div class="quiz-option" onclick="starQuiz(this,'C','SQ1',false)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">C</div> a + b + c
+      </div>
+    </div>
+    <div class="feedback-box" id="SQ1-feedback"></div>
+  </div>
+
+  <div class="card" style="border:3px solid var(--yellow);">
+    <div style="font-weight:800; font-size:14px; color:var(--orange); margin-bottom:8px;">❓ Soal Bintang 2</div>
+    <div class="body-text">Sederhanakan: <strong>2(x + 3) + x</strong></div>
+    <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+      <div class="quiz-option" onclick="starQuiz(this,'A','SQ2',false)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">A</div> 2x + 3
+      </div>
+      <div class="quiz-option" onclick="starQuiz(this,'B','SQ2',true)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">B</div> 3x + 6
+      </div>
+      <div class="quiz-option" onclick="starQuiz(this,'C','SQ2',false)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">C</div> 3x + 3
+      </div>
+    </div>
+    <div class="feedback-box" id="SQ2-feedback"></div>
+  </div>
+
+  <div class="card" style="border:3px solid var(--yellow);">
+    <div style="font-weight:800; font-size:14px; color:var(--orange); margin-bottom:8px;">❓ Soal Bintang 3</div>
+    <div class="body-text">Nilai konstanta dari <strong>4x² + 6x − 9</strong> adalah...</div>
+    <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+      <div class="quiz-option" onclick="starQuiz(this,'A','SQ3',false)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">A</div> 4
+      </div>
+      <div class="quiz-option" onclick="starQuiz(this,'B','SQ3',false)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">B</div> 6
+      </div>
+      <div class="quiz-option" onclick="starQuiz(this,'C','SQ3',true)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">C</div> −9
+      </div>
+    </div>
+    <div class="feedback-box" id="SQ3-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 24: PERSAMAAN LINEAR ================= -->
+<div class="page" id="page-24">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#2D1B69,#00C9A7)">
+    <div class="header-icon">⚖️</div>
+    <div>
+      <div class="badge badge-pink">Konsep Baru</div>
+      <h2>Persamaan Linear!</h2>
+      <div class="subtitle">Level naik! Tapi tenang, masih seru kok! 🚀</div>
+    </div>
+  </div>
+
+  <!-- Balance visual -->
+  <div class="card" style="padding:20px; text-align:center;">
+    <svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#9B5DE5"/>
+          <stop offset="50%" style="stop-color:#C9A8F5"/>
+          <stop offset="100%" style="stop-color:#FF6B9D"/>
+        </linearGradient>
+      </defs>
+      <!-- Stand -->
+      <rect x="96" y="70" width="8" height="45" rx="4" fill="#C9A8F5"/>
+      <ellipse cx="100" cy="116" rx="25" ry="6" fill="#E8E0FF"/>
+      <!-- Beam -->
+      <rect x="20" y="65" width="160" height="8" rx="4" fill="url(#beamGrad)"/>
+      <circle cx="100" cy="69" r="6" fill="#9B5DE5"/>
+      <!-- Left pan -->
+      <path d="M 25,70 Q 15,85 5,85 Q 15,95 25,95 Q 50,95 50,85 Q 40,85 35,70" fill="#FFB3D1" stroke="#FF6B9D" stroke-width="2"/>
+      <!-- Right pan -->
+      <path d="M 175,70 Q 185,85 195,85 Q 185,95 175,95 Q 150,95 150,85 Q 160,85 165,70" fill="#C9A8F5" stroke="#9B5DE5" stroke-width="2"/>
+      <!-- Left content: x + 3 -->
+      <text x="28" y="88" text-anchor="middle" font-family="Fredoka One" font-size="14" fill="#9B5DE5">x+3</text>
+      <!-- Right content: 7 -->
+      <text x="172" y="88" text-anchor="middle" font-family="Fredoka One" font-size="14" fill="#FF6B9D">7</text>
+      <!-- Equal sign -->
+      <text x="100" y="48" text-anchor="middle" font-family="Fredoka One" font-size="18" fill="#FFC300">=</text>
+    </svg>
+    <div style="font-size:14px; font-weight:700; color:var(--text-soft); margin-top:8px;">Persamaan = timbangan yang seimbang! ⚖️</div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">📌 Apa itu Persamaan Linear?</div>
+    <div class="body-text" style="margin-top:8px;">
+      Persamaan linear adalah kalimat matematika yang menggunakan tanda <strong>sama dengan (=)</strong> dan variabelnya berpangkat 1 (tidak ada x², x³, dll).
+    </div>
+    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+      <div style="background:var(--teal-pale); border-radius:12px; padding:8px 14px; font-size:13px; border:2px solid var(--teal);">
+        ✅ x + 3 = 7
+      </div>
+      <div style="background:var(--teal-pale); border-radius:12px; padding:8px 14px; font-size:13px; border:2px solid var(--teal);">
+        ✅ 2n − 5 = 11
+      </div>
+      <div style="background:var(--pink-pale); border-radius:12px; padding:8px 14px; font-size:13px; border:2px solid var(--pink);">
+        ❌ x² + 1 = 5 (ini bukan linear!)
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">⚖️ Persamaan = Timbangan</div>
+    <div class="body-text">
+      Bayangkan persamaan seperti <strong>timbangan yang seimbang</strong>. Apapun yang kamu lakukan di satu sisi, lakukan hal yang sama di sisi lain agar tetap seimbang!
+    </div>
+    <div style="margin-top:12px; font-size:16px; text-align:center;">
+      x + 3 = 7<br>
+      <span style="color:var(--teal);">Kurang 3 di kiri → kurang 3 di kanan</span><br>
+      x = 7 − 3 = <strong style="color:var(--pink); font-size:20px;">4</strong>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">🌟</span>
+    <div>
+      <strong>Kunci utama:</strong> Apapun yang kamu lakukan ke satu sisi persamaan, kamu HARUS melakukan hal yang sama ke sisi lainnya!
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 25: MENCARI NILAI X ================= -->
+<div class="page" id="page-25">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF6B9D,#00C9A7)">
+    <div class="header-icon">🔍</div>
+    <div>
+      <div class="badge badge-purple">Konsep</div>
+      <h2>Cara Mencari Nilai x</h2>
+      <div class="subtitle">Langkah-langkah jelas biar gak bingung! 🗺️</div>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🎯 Strategi Mencari x</div>
+    <div class="body-text" style="margin-top:8px;">
+      <strong>Tujuannya</strong>: buat x sendirian di satu sisi timbangan!<br>
+      Caranya: pindahkan semua angka lain ke sisi satunya.
+    </div>
+  </div>
+
+  <!-- Step by step visual -->
+  <div class="card" style="padding:18px;">
+    <div class="h3">Contoh: Selesaikan x + 5 = 12</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+      <div style="display:flex; align-items:center; gap:10px; padding:10px; background:var(--yellow-pale); border-radius:12px; border:2px solid var(--yellow);">
+        <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--dark); min-width:80px;">x + 5 = 12</span>
+        <span style="font-size:12px; color:var(--text-soft);">← Kita mulai dari sini</span>
+      </div>
+      <div style="text-align:center; font-size:13px; color:var(--text-soft);">↓ Kurangkan 5 dari kedua sisi</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:10px; background:var(--pink-pale); border-radius:12px; border:2px solid var(--pink);">
+        <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--dark); min-width:80px;">x = 12 − 5</span>
+        <span style="font-size:12px; color:var(--text-soft);">← Pindahkan 5</span>
+      </div>
+      <div style="text-align:center; font-size:13px; color:var(--text-soft);">↓ Hitung</div>
+      <div class="math-display" style="font-size:30px;">x = 7 ✨</div>
+    </div>
+  </div>
+
+  <!-- Verification -->
+  <div class="card card-teal">
+    <div class="h3">✅ Cara Cek: Substitusi!</div>
+    <div class="body-text">Masukkan nilai x = 7 ke persamaan asal:</div>
+    <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
+      <div class="step-box">x + 5 = 12</div>
+      <div class="step-box">7 + 5 = 12</div>
+      <div class="step-box" style="border-color:var(--teal); background:var(--teal-pale);">12 = 12 ✅ <strong>Benar!</strong></div>
+    </div>
+  </div>
+
+  <!-- Operation reverse table -->
+  <table class="nice-table">
+    <tr><th>Ada ini di soal...</th><th>Lakukan ini</th></tr>
+    <tr><td>x <strong>+ a</strong> = b</td><td>x = b <strong>− a</strong></td></tr>
+    <tr><td>x <strong>− a</strong> = b</td><td>x = b <strong>+ a</strong></td></tr>
+    <tr><td><strong>a</strong> × x = b</td><td>x = b <strong>÷ a</strong></td></tr>
+    <tr><td>x <strong>÷ a</strong> = b</td><td>x = b <strong>× a</strong></td></tr>
+  </table>
+</div>
+</div>
+
+<!-- ================= PAGE 26: CONTOH SOAL PERSAMAAN ================= -->
+<div class="page" id="page-26">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#9B5DE5,#FFC300)">
+    <div class="header-icon">📝</div>
+    <div>
+      <div class="badge badge-pink">Contoh Soal</div>
+      <h2>Contoh Soal Persamaan!</h2>
+      <div class="subtitle">Lihat caranya dulu, baru coba sendiri! 👁️</div>
+    </div>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="h3">📌 Soal 1: x + 8 = 15</div>
+    <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+      <div class="step-box"><span class="step-num">1</span> x + 8 = 15</div>
+      <div class="step-box"><span class="step-num">2</span> x = 15 − 8 <span style="font-size:12px; color:var(--text-soft)">(pindahkan 8 ke kanan)</span></div>
+      <div class="math-display" style="font-size:26px;">x = 7 ✅</div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">📌 Soal 2: 3x = 18</div>
+    <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+      <div class="step-box"><span class="step-num">1</span> 3x = 18</div>
+      <div class="step-box"><span class="step-num">2</span> x = 18 ÷ 3 <span style="font-size:12px; color:var(--text-soft)">(bagi kedua sisi dengan 3)</span></div>
+      <div class="math-display" style="font-size:26px;">x = 6 ✅</div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">📌 Soal 3: 2x + 3 = 11</div>
+    <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+      <div class="step-box"><span class="step-num">1</span> 2x + 3 = 11</div>
+      <div class="step-box"><span class="step-num">2</span> 2x = 11 − 3 = 8 <span style="font-size:12px; color:var(--text-soft)">(kurang 3 dulu)</span></div>
+      <div class="step-box"><span class="step-num">3</span> x = 8 ÷ 2 <span style="font-size:12px; color:var(--text-soft)">(bagi dengan 2)</span></div>
+      <div class="math-display" style="font-size:26px;">x = 4 ✅</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">🌟</span>
+    <div><strong>Urutan langkah:</strong> Kurang/tambah dulu → bagi/kali kemudian. Ini seperti PEMDAS tapi dibalik!</div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 27: LATIHAN PERSAMAAN 1 ================= -->
+<div class="page" id="page-27">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF8C42,#9B5DE5)">
+    <div class="header-icon">✏️</div>
+    <div>
+      <div class="badge badge-teal">Latihan Persamaan</div>
+      <h2>Selesaikan Persamaan!</h2>
+      <div class="subtitle">Satu langkah satu langkah ya! 🐾</div>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Soal 1</div>
+    <div class="body-text">Tentukan nilai x dari: <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--purple);">x + 6 = 14</span></div>
+    <div style="display:flex; gap:10px; margin-top:12px; align-items:center;">
+      <span style="font-weight:800;">x =</span>
+      <input class="fill-input" id="eq1-input" type="number" placeholder="?" style="width:90px;">
+      <button class="check-btn" onclick="checkEq1()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="eq1-feedback"></div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">🔮 Soal 2</div>
+    <div class="body-text">Tentukan nilai n dari: <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--pink);">n − 4 = 9</span></div>
+    <div style="display:flex; gap:10px; margin-top:12px; align-items:center;">
+      <span style="font-weight:800;">n =</span>
+      <input class="fill-input" id="eq2-input" type="number" placeholder="?" style="width:90px;">
+      <button class="check-btn" onclick="checkEq2()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="eq2-feedback"></div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">🎯 Soal 3</div>
+    <div class="body-text">Tentukan nilai y dari: <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--teal);">4y = 20</span></div>
+    <div style="display:flex; gap:10px; margin-top:12px; align-items:center;">
+      <span style="font-weight:800;">y =</span>
+      <input class="fill-input" id="eq3-input" type="number" placeholder="?" style="width:90px;">
+      <button class="check-btn" onclick="checkEq3()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="eq3-feedback"></div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div>Ingat: cek jawabanmu dengan memasukkan kembali ke persamaan asal! Kalau kedua sisinya sama, berarti benar!</div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 28: LATIHAN PERSAMAAN 2 ================= -->
+<div class="page" id="page-28">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#00C9A7,#FF6B9D)">
+    <div class="header-icon">✏️</div>
+    <div>
+      <div class="badge badge-yellow">Latihan Persamaan</div>
+      <h2>Persamaan Dua Langkah!</h2>
+      <div class="subtitle">Ini levelnya naik, tapi kamu pasti bisa! 💪</div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">🎯 Cara Persamaan Dua Langkah</div>
+    <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+      <div class="step-box"><span class="step-num">1</span> Pindahkan konstanta (kurang/tambah dulu)</div>
+      <div class="step-box"><span class="step-num">2</span> Bagi/kalikan untuk mencari x</div>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Soal 4</div>
+    <div class="body-text">Tentukan nilai a dari: <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--purple);">2a + 1 = 9</span></div>
+    <div style="font-size:12px; color:var(--text-soft); margin:6px 0;">Petunjuk: Kurang 1 dulu → bagi 2</div>
+    <div style="display:flex; gap:10px; margin-top:8px; align-items:center;">
+      <span style="font-weight:800;">a =</span>
+      <input class="fill-input" id="eq4-input" type="number" placeholder="?" style="width:90px;">
+      <button class="check-btn" onclick="checkEq4()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="eq4-feedback"></div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">🔮 Soal 5</div>
+    <div class="body-text">Tentukan nilai p dari: <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--pink);">3p − 6 = 15</span></div>
+    <div style="font-size:12px; color:var(--text-soft); margin:6px 0;">Petunjuk: Tambah 6 dulu → bagi 3</div>
+    <div style="display:flex; gap:10px; margin-top:8px; align-items:center;">
+      <span style="font-weight:800;">p =</span>
+      <input class="fill-input" id="eq5-input" type="number" placeholder="?" style="width:90px;">
+      <button class="check-btn" onclick="checkEq5()">Cek!</button>
+    </div>
+    <div class="feedback-box" id="eq5-feedback"></div>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="h3">⭐ Soal Bonus</div>
+    <div class="body-text">Tentukan nilai q dari: <span style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--orange);">5q + 4 = 24</span></div>
+    <div style="display:flex; gap:10px; margin-top:8px; align-items:center;">
+      <span style="font-weight:800;">q =</span>
+      <input class="fill-input" id="eq6-input" type="number" placeholder="?" style="width:90px;">
+      <button class="check-btn" onclick="checkEq6()">Cek! (+10 poin)</button>
+    </div>
+    <div class="feedback-box" id="eq6-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 29: SOAL CERITA PERSAMAAN ================= -->
+<div class="page" id="page-29">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF6B9D,#2D1B69)">
+    <div class="header-icon">📖</div>
+    <div>
+      <div class="badge badge-teal">Soal Cerita</div>
+      <h2>Aljabar dalam Cerita!</h2>
+      <div class="subtitle">Baca dengan teliti dan bayangkan ya! 🌺</div>
+    </div>
+  </div>
+
+  <!-- Story problem 1 -->
+  <div class="card" style="background:linear-gradient(135deg,#FFF0F7,#F3EEFF); border:2px solid var(--pink-light);">
+    <div style="font-size:24px; text-align:center; margin-bottom:10px;">🎂</div>
+    <div class="h3">Soal Cerita 1: Kue Ulang Tahun</div>
+    <div class="body-text" style="margin-top:6px;">
+      Mama membuat kue ulang tahun. Setelah memberikan <strong>8 potong</strong> kepada tamu, sisa kuenya tinggal <strong>5 potong</strong>. Berapa potong kue yang dibuat mama?
+    </div>
+    <div style="margin:12px 0; padding:10px; background:white; border-radius:12px;">
+      <div style="font-size:13px; font-weight:700; color:var(--text-soft); margin-bottom:6px;">🔑 Misalkan kue awal = x</div>
+      <div style="font-family:'Fredoka One',cursive; font-size:18px; text-align:center; color:var(--purple);">x − 8 = 5</div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:8px; align-items:center; flex-wrap:wrap;">
+      <span style="font-weight:800;">x =</span>
+      <input class="fill-input" id="st1-input" type="number" placeholder="?" style="width:90px;">
+      <button class="check-btn" onclick="checkSt1()">Jawab!</button>
+    </div>
+    <div class="feedback-box" id="st1-feedback"></div>
+  </div>
+
+  <!-- Story problem 2 -->
+  <div class="card" style="background:linear-gradient(135deg,#E0FBF5,#F3EEFF); border:2px solid var(--teal-light);">
+    <div style="font-size:24px; text-align:center; margin-bottom:10px;">🌸</div>
+    <div class="h3">Soal Cerita 2: Bunga Taman</div>
+    <div class="body-text" style="margin-top:6px;">
+      Dita punya taman. Di tiap baris ada <strong>p bunga</strong>. Ada <strong>3 baris</strong> dan total ada <strong>15 bunga</strong>. Berapa bunga di tiap baris?
+    </div>
+    <div style="margin:12px 0; padding:10px; background:white; border-radius:12px;">
+      <div style="font-size:13px; font-weight:700; color:var(--text-soft); margin-bottom:6px;">🔑 Persamaannya:</div>
+      <div style="font-family:'Fredoka One',cursive; font-size:18px; text-align:center; color:var(--teal);">3p = 15</div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:8px; align-items:center; flex-wrap:wrap;">
+      <span style="font-weight:800;">p =</span>
+      <input class="fill-input" id="st2-input" type="number" placeholder="?" style="width:90px;">
+      <button class="check-btn" onclick="checkSt2()">Jawab!</button>
+    </div>
+    <div class="feedback-box" id="st2-feedback"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 30: LATIHAN TANTANGAN ================= -->
+<div class="page" id="page-30">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FFC300,#FF6B9D)">
+    <div class="header-icon">🌟</div>
+    <div>
+      <div class="badge badge-purple">Tantangan</div>
+      <h2>Soal Tantangan!</h2>
+      <div class="subtitle">Ini untuk yang mau jadi master aljabar! 🏆</div>
+    </div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--dark),#3D2C8D); color:white; padding:18px;">
+    <div style="font-size:14px; font-weight:800; color:var(--yellow); margin-bottom:8px;">🔥 TANTANGAN</div>
+    <div style="font-size:14px; line-height:1.7; color:rgba(255,255,255,0.9);">
+      Usia Kaka <strong>3 kali</strong> usia Adek. Selisih usia mereka adalah <strong>10 tahun</strong>.<br>
+      Berapakah usia Adek? 🤔
+    </div>
+  </div>
+
+  <!-- Solution steps hidden initially -->
+  <div class="card card-yellow">
+    <div class="h3">🗺️ Cara Buat Persamaannya:</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <div class="step-box"><span class="step-num">1</span> Misalkan usia Adek = <strong>x tahun</strong></div>
+      <div class="step-box"><span class="step-num">2</span> Usia Kaka = <strong>3x tahun</strong></div>
+      <div class="step-box"><span class="step-num">3</span> Selisih = Kaka − Adek = <strong>3x − x = 10</strong></div>
+      <div class="step-box"><span class="step-num">4</span> Jadi: <strong>2x = 10</strong></div>
+    </div>
+  </div>
+
+  <div class="card card-purple">
+    <div class="h3">🔮 Hitung Jawabannya:</div>
+    <div style="font-family:'Fredoka One',cursive; font-size:18px; text-align:center; margin:10px 0; color:var(--purple);">2x = 10</div>
+    <div style="display:flex; gap:10px; margin-top:8px; align-items:center; justify-content:center; flex-wrap:wrap;">
+      <span style="font-weight:800;">x = usia Adek =</span>
+      <input class="fill-input" id="ch1-input" type="number" placeholder="?" style="width:90px;">
+      <span style="font-weight:800;">tahun</span>
+    </div>
+    <div style="display:flex; justify-content:center; margin-top:10px;">
+      <button class="check-btn" onclick="checkChallenge()">Cek Jawaban!</button>
+    </div>
+    <div class="feedback-box" id="ch1-feedback"></div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">🌸 Verifikasi Sendiri:</div>
+    <div class="body-text">
+      Kalau jawabanmu x = 5:<br>
+      • Usia Adek = 5 tahun<br>
+      • Usia Kaka = 3 × 5 = 15 tahun<br>
+      • Selisih = 15 − 5 = 10 tahun ✅
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 31: REFLEKSI ================= -->
+<div class="page" id="page-31">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#9B5DE5,#FF6B9D)">
+    <div class="header-icon">💭</div>
+    <div>
+      <div class="badge badge-yellow">Refleksi</div>
+      <h2>Yuk Refleksi Diri!</h2>
+      <div class="subtitle">Seberapa seru belajarmu hari ini? 🌸</div>
+    </div>
+  </div>
+
+  <div class="card card-purple" style="text-align:center;">
+    <div class="h3">😊 Bagaimana perasaanmu belajar aljabar hari ini?</div>
+    <div class="emoji-rate" style="margin-top:14px;">
+      <button class="emoji-btn" onclick="selectEmoji(this,'😟')" title="Susah banget!">😟</button>
+      <button class="emoji-btn" onclick="selectEmoji(this,'😐')" title="Biasa aja">😐</button>
+      <button class="emoji-btn" onclick="selectEmoji(this,'😊')" title="Lumayan seru">😊</button>
+      <button class="emoji-btn" onclick="selectEmoji(this,'😄')" title="Seru banget!">😄</button>
+      <button class="emoji-btn" onclick="selectEmoji(this,'🤩')" title="SUPER seru!">🤩</button>
+    </div>
+    <div id="emoji-comment" style="margin-top:10px; font-size:14px; font-weight:700; color:var(--purple); min-height:24px;"></div>
+  </div>
+
+  <div class="card card-pink">
+    <div class="h3">📝 Apa yang paling kamu sukai?</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <div class="quiz-option" onclick="checkReflect(this)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">A</div> Belajar tentang variabel and simbol-simbol
+      </div>
+      <div class="quiz-option" onclick="checkReflect(this)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">B</div> Latihan soal dan mini quiz
+      </div>
+      <div class="quiz-option" onclick="checkReflect(this)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">C</div> Cerita dunia nyata tentang belanja dan perjalanan
+      </div>
+      <div class="quiz-option" onclick="checkReflect(this)" style="padding:10px 14px; font-size:14px;">
+        <div class="option-letter">D</div> Semua seru! 🎉
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">🤔 Bagian mana yang masih agak bingung?</div>
+    <textarea class="reflection-textarea" placeholder="Tuliskan di sini... (tidak apa-apa jika masih bingung, itu berarti kamu sudah berani jujur!)" rows="4" id="reflection-text"></textarea>
+  </div>
+
+  <div class="card card-yellow" style="text-align:center;">
+    <div style="font-size:28px; margin-bottom:8px;">💪</div>
+    <div style="font-weight:800; color:var(--orange);">Apapun perasaanmu, kamu sudah HEBAT karena mau belajar!</div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 32: REVIEW MATERI ================= -->
+<div class="page" id="page-32">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#00C9A7,#9B5DE5)">
+    <div class="header-icon">🔄</div>
+    <div>
+      <div class="badge badge-pink">Review</div>
+      <h2>Review Kilat Materi!</h2>
+      <div class="subtitle">Semua yang sudah kita pelajari, ada di sini! 📚</div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:10px;">
+    <div class="card card-pink">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:24px;">🔤</span>
+        <div>
+          <div style="font-weight:900; font-size:14px; color:var(--pink);">Variabel</div>
+          <div style="font-size:13px;">Huruf yang mewakili nilai yang belum diketahui. Contoh: <strong>x, y, n, a</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="card card-purple">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:24px;">🔢</span>
+        <div>
+          <div style="font-weight:900; font-size:14px; color:var(--purple);">Koefisien & Konstanta</div>
+          <div style="font-size:13px;">Dalam <strong>3x + 7</strong>: koefisien = 3, konstanta = 7</div>
+        </div>
+      </div>
+    </div>
+    <div class="card card-teal">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:24px;">➕</span>
+        <div>
+          <div style="font-weight:900; font-size:14px; color:var(--teal);">Operasi Aljabar</div>
+          <div style="font-size:13px;">Hanya suku sejenis yang bisa ditambah/dikurang. Semua suku bisa dikali/dibagi angka.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card card-yellow">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:24px;">⚖️</span>
+        <div>
+          <div style="font-weight:900; font-size:14px; color:var(--orange);">Persamaan Linear</div>
+          <div style="font-size:13px;">Kalimat matematika dengan tanda =. Cari x dengan menjaga keseimbangan kedua sisi.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick formulas -->
+  <div class="card" style="background:var(--dark); color:white; padding:16px;">
+    <div style="font-family:'Fredoka One',cursive; font-size:14px; color:var(--yellow); margin-bottom:12px;">⭐ Rumus Singkat</div>
+    <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+      <div>📌 ax ± bx = (a±b)x</div>
+      <div>📌 a(x + y) = ax + ay</div>
+      <div>📌 x + a = b → x = b − a</div>
+      <div>📌 ax = b → x = b ÷ a</div>
+      <div>📌 ax + b = c → x = (c − b) ÷ a</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">🌸</span>
+    <div>Tidak perlu hafal semua sekaligus! Pemahaman lebih penting dari hafalan. Sering latihan = makin pintar!</div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 33: KESIMPULAN ================= -->
+<div class="page" id="page-33">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#FF6B9D,#FFC300)">
+    <div class="header-icon">🎊</div>
+    <div>
+      <div class="badge badge-purple">Kesimpulan</div>
+      <h2>Kita Sudah Belajar!</h2>
+      <div class="subtitle">Wow, banyak banget ya ilmunya! 🌟</div>
+    </div>
+  </div>
+
+  <!-- Summary mind map visual -->
+  <div class="card" style="padding:20px; text-align:center;">
+    <svg width="280" height="240" viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg">
+      <!-- Center -->
+      <circle cx="140" cy="120" r="38" fill="#9B5DE5"/>
+      <text x="140" y="114" text-anchor="middle" font-family="Fredoka One" font-size="13" fill="white">ALJABAR</text>
+      <text x="140" y="130" text-anchor="middle" font-family="Fredoka One" font-size="11" fill="rgba(255,255,255,0.8)">Kita Kuasai!</text>
+      <!-- Branches -->
+      <line x1="140" y1="82" x2="140" y2="48" stroke="#9B5DE5" stroke-width="3"/>
+      <rect x="100" y="24" width="80" height="28" rx="10" fill="#FF6B9D"/>
+      <text x="140" y="42" text-anchor="middle" font-family="Fredoka One" font-size="11" fill="white">Variabel</text>
+      
+      <line x1="178" y1="120" x2="218" y2="85" stroke="#9B5DE5" stroke-width="3"/>
+      <rect x="198" y="65" width="76" height="28" rx="10" fill="#FFC300"/>
+      <text x="236" y="83" text-anchor="middle" font-family="Fredoka One" font-size="10" fill="#2D1B69">Koefisien</text>
+      
+      <line x1="178" y1="135" x2="218" y2="165" stroke="#9B5DE5" stroke-width="3"/>
+      <rect x="198" y="152" width="76" height="28" rx="10" fill="#00C9A7"/>
+      <text x="236" y="170" text-anchor="middle" font-family="Fredoka One" font-size="10" fill="white">Persamaan</text>
+      
+      <line x1="140" y1="158" x2="140" y2="198" stroke="#9B5DE5" stroke-width="3"/>
+      <rect x="96" y="198" width="88" height="28" rx="10" fill="#FF8C42"/>
+      <text x="140" y="216" text-anchor="middle" font-family="Fredoka One" font-size="10" fill="white">Operasi (+−×÷)</text>
+      
+      <line x1="102" y1="135" x2="62" y2="165" stroke="#9B5DE5" stroke-width="3"/>
+      <rect x="6" y="152" width="76" height="28" rx="10" fill="#C9A8F5"/>
+      <text x="44" y="170" text-anchor="middle" font-family="Fredoka One" font-size="10" fill="#2D1B69">Suku-suku</text>
+      
+      <line x1="102" y1="105" x2="62" y2="75" stroke="#9B5DE5" stroke-width="3"/>
+      <rect x="6" y="60" width="76" height="28" rx="10" fill="#FFB3D1"/>
+      <text x="44" y="78" text-anchor="middle" font-family="Fredoka One" font-size="10" fill="#2D1B69">Dunia Nyata</text>
+    </svg>
+  </div>
+
+  <div class="card card-teal">
+    <div class="h3">📋 Rangkuman Perjalananmu:</div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <div style="display:flex; gap:8px; align-items:center; font-size:14px;">
+        <span>✅</span> Mengenal apa itu aljabar dan variabel
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; font-size:14px;">
+        <span>✅</span> Memahami koefisien dan konstanta
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; font-size:14px;">
+        <span>✅</span> Melakukan operasi aljabar (+, −, ×, ÷)
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; font-size:14px;">
+        <span>✅</span> Menyelesaikan persamaan linear
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; font-size:14px;">
+        <span>✅</span> Menerapkan dalam kehidupan nyata
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-pink" style="text-align:center;">
+    <div style="font-size:32px;">🌸🏆🌸</div>
+    <div style="font-weight:800; font-size:16px; color:var(--pink); margin-top:8px;">
+      Kamu luar biasa sudah belajar sampai sini!
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 34: FUN FACT & MOTIVASI ================= -->
+<div class="page" id="page-34">
+<div class="page-content">
+  <div class="page-header" style="background:linear-gradient(135deg,#2D1B69,#FF8C42)">
+    <div class="header-icon"></div>
+    <div>
+      <div class="badge badge-pink">Fun Facts!</div>
+      <h2>Fakta Seru Matematika!</h2>
+      <div class="subtitle">Biar makin cinta sama aljabar! 🌟</div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    <div class="card" style="background:linear-gradient(135deg,#2D1B69,#3D2C8D); color:white; padding:18px;">
+      <div style="font-size:24px; margin-bottom:8px;">🕌</div>
+      <div style="font-weight:800; font-size:14px; color:var(--yellow); margin-bottom:6px;">Al-Khawarizmi si Penemu Aljabar!</div>
+      <div style="font-size:13px; line-height:1.7; color:rgba(255,255,255,0.85);">
+        Ilmuwan muslim dari Baghdad (lahir ~780 M) ini menemukan aljabar. Namanya bahkan jadi asal kata "Algorithm" yang dipakai di komputer dan HP kamu!
+      </div>
+    </div>
+
+    <div class="card card-yellow">
+      <div style="font-size:24px; margin-bottom:8px;">🚀</div>
+      <div class="h3">NASA Pakai Aljabar!</div>
+      <div class="body-text">Roket dan satelit yang ke luar angkasa dihitung pakai aljabar. Kalau salah hitungan aljabarnya, roketnya bisa nyasar! 🛸</div>
+    </div>
+
+    <div class="card card-teal">
+      <div style="font-size:24px; margin-bottom:8px;">🎮</div>
+      <div class="h3">Game Video Pakai Aljabar!</div>
+      <div class="body-text">Setiap kali karakter di game bergerak, ada perhitungan aljabar di baliknya. Kalau kamu suka coding, kamu butuh aljabar! 💻</div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#FF6B9D,#9B5DE5); color:white; padding:18px; text-align:center;">
+      <div style="font-size:28px; margin-bottom:10px;">💪🌸✨</div>
+      <div style="font-family:'Fredoka One',cursive; font-size:18px; margin-bottom:8px;">Kata Perempuan Hebat:</div>
+      <div style="font-size:14px; font-style:italic; line-height:1.7; color:rgba(255,255,255,0.9);">
+        "Matematika bukan tentang angka, tapi tentang cara berpikir yang logis dan kreatif."<br>
+        <strong>— Ada Lovelace, programmer perempuan pertama di dunia 👩‍💻</strong>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= PAGE 35: PENUTUP & SERTIFIKAT ================= -->
+<div class="page" id="page-35">
+<div class="page-content" style="justify-content:center; align-items:center;">
+  <div style="text-align:center; margin-bottom:16px;">
+    <div style="font-size:48px; animation:float 2s ease-in-out infinite;">🌟</div>
+    <div style="font-family:'Fredoka One',cursive; font-size:28px; color:var(--purple); margin-top:8px;">Selamat!</div>
+    <div style="font-size:15px; color:var(--text-soft); margin-top:4px;">Kamu telah menyelesaikan</div>
+    <div style="font-family:'Fredoka One',cursive; font-size:20px; color:var(--pink); margin-top:4px;">Petualangan Aljabar! 🌸</div>
+  </div>
+
+  <div class="certificate">
+    <!-- Corner decorations -->
+    <div style="position:absolute; top:10px; left:10px; font-size:20px; opacity:0.4;">🌸</div>
+    <div style="position:absolute; top:10px; right:10px; font-size:20px; opacity:0.4;">🌸</div>
+    <div style="position:absolute; bottom:10px; left:10px; font-size:20px; opacity:0.4;">✨</div>
+    <div style="position:absolute; bottom:10px; right:10px; font-size:20px; opacity:0.4;">✨</div>
+
+    <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:3px; color:var(--text-soft); margin-bottom:8px;">Sertifikat Keberhasilan</div>
+    <div class="cert-badge">🏆</div>
+    <div style="font-size:13px; color:var(--text-soft);">Diberikan kepada</div>
+    <div class="cert-name" id="cert-name-display">Pelajar Hebat!</div>
+    <div style="font-size:13px; color:var(--text-soft); margin-bottom:6px;">atas keberhasilan menyelesaikan</div>
+    <div style="font-weight:800; color:var(--purple); font-size:14px;">📚 Bab Aljabar — Kurikulum Merdeka</div>
+    <div style="font-weight:800; color:var(--text-soft); font-size:13px; margin-top:2px;">Kelas 6 SD / Persiapan SMP</div>
+    <div class="cert-stars" style="margin:12px 0;" id="cert-stars">⭐⭐⭐⭐⭐</div>
+    <div style="font-size:11px; color:var(--text-soft);" id="cert-date"></div>
+  </div>
+
+  <div style="margin:14px 0; width:100%;">
+    <div style="text-align:center; font-size:13px; color:var(--text-soft); margin-bottom:8px;">Tulis namamu:</div>
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="name-input" class="fill-input" placeholder="Nama kamu..." style="flex:1; width:auto; font-size:16px; font-family:'Nunito',sans-serif;">
+      <button class="check-btn" onclick="generateCert()">✨ Buat!</button>
+    </div>
+  </div>
+
+  <div class="card card-pink" style="width:100%; text-align:center;">
+    <div style="font-size:26px; margin-bottom:8px;">🌸🌺🌸</div>
+    <div style="font-weight:800; color:var(--pink); font-size:16px;">Terus semangat belajar ya!</div>
+    <div style="font-size:14px; color:var(--text-soft); margin-top:6px; line-height:1.7;">
+      Aljabar adalah fondasi matematika yang lebih seru di SMP nanti.<br>
+      Kamu sudah punya fondasi yang kuat! 💪
+    </div>
+    <div style="margin-top:12px; font-size:20px;">💜 Bangga sama kamu! 💜</div>
+  </div>
+
+  <div style="text-align:center; margin-top:8px;">
+    <button class="check-btn" onclick="restartAll()" style="background:linear-gradient(135deg,var(--teal),var(--purple));">
+      🔄 Ulangi dari Awal
+    </button>
+  </div>
+</div>
+</div>
+
+</div> <!-- Akhir dari .pages-viewport -->
+
+<!-- NAVIGATION BAR -->
+<div class="nav-bar">
+  <button class="nav-btn" id="btn-prev" onclick="navigate(-1)" disabled>
+    ← Kembali
+  </button>
+  <div>
+    <div class="page-counter" id="page-label">Halaman 1 dari 35</div>
+  </div>
+  <button class="nav-btn primary" id="btn-next" onclick="navigate(1)">
+    Lanjut →
+  </button>
+</div>
+
+<script>
+// ===== STATE =====
+let currentPage = 1;
+const totalPages = 35;
+let score = 0;
+let starCount = 0;
+const correctAnswers = {
+  'L1Q1': 'B', 'L1Q2': 'B',
+  'L2Q1': 'B', 'L2Q2': 'B',
+  'L3Q1': 'B', 'L3Q2': 'C'
+};
+
+// ===== NAVIGATION =====
+function navigate(dir) {
+  const newPage = currentPage + dir;
+  if (newPage < 1 || newPage > totalPages) return;
+  document.getElementById('page-' + currentPage).classList.remove('active');
+  currentPage = newPage;
+  document.getElementById('page-' + currentPage).classList.add('active');
+  
+  // Reset scroll di container utama agar kembali ke bagian atas materi
+  document.getElementById('pagesViewport').scrollTop = 0;
+  
+  updateNav();
+  if (currentPage === 35) setCertDate();
+}
+
+function updateNav() {
+  document.getElementById('btn-prev').disabled = currentPage === 1;
+  document.getElementById('btn-next').disabled = currentPage === totalPages;
+  document.getElementById('page-label').textContent = 'Halaman ' + currentPage + ' dari ' + totalPages;
+  const pct = (currentPage / totalPages) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+// ===== SCORE =====
+function addScore(pts) {
+  score += pts;
+  document.getElementById('scoreChip').textContent = '⭐ ' + score + ' poin';
+  document.getElementById('scoreChip').style.animation = 'pop 0.3s ease';
+  setTimeout(() => document.getElementById('scoreChip').style.animation = '', 400);
+}
+
+// ===== WARMUP =====
+function checkWarmup() {
+  const v = parseInt(document.getElementById('wu-input').value);
+  const fb = document.getElementById('wu-feedback');
+  fb.classList.add('show');
+  if (v === 5) {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Benar banget! Angka rahasianya adalah 5!<br>Karena 5 + 7 = 12 ✨';
+    document.getElementById('wu-input').classList.add('correct');
+    addScore(10);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Hampir! Coba ingat: 12 − 7 = ?<br>Kamu bisa kalkulasi pelan-pelan!';
+    document.getElementById('wu-input').classList.add('wrong');
+  }
+}
+
+// ===== MATCH GAME =====
+let selectedLeft = null;
+let matchedPairs = 0;
+
+function selectLeft(el) {
+  document.querySelectorAll('.match-left').forEach(e => e.style.borderColor = '#C9A8F5');
+  el.style.borderColor = '#9B5DE5';
+  selectedLeft = el;
+  if (window.selectedRight) checkMatch();
+}
+
+function selectRight(el) {
+  document.querySelectorAll('.match-right').forEach(e => e.style.background = '#9B5DE5');
+  el.style.background = '#FF6B9D';
+  window.selectedRight = el;
+  if (selectedLeft) checkMatch();
+}
+
+function checkMatch() {
+  if (!selectedLeft || !window.selectedRight) return;
+  if (selectedLeft.dataset.val === window.selectedRight.dataset.val) {
+    selectedLeft.className = 'match-left quiz-option correct disabled';
+    window.selectedRight.style.background = '#00C9A7';
+    window.selectedRight.onclick = null;
+    matchedPairs++;
+    addScore(5);
+    document.getElementById('match-score').textContent = 'Pasangan benar: ' + matchedPairs + '/4';
+    if (matchedPairs === 4) {
+      const fb = document.getElementById('match-feedback');
+      fb.className = 'feedback-box correct show';
+      fb.innerHTML = '🏆 SEMPURNA! Semua pasangan benar! Kamu jenius! 🌟';
+      addScore(20);
+    }
+  } else {
+    selectedLeft.style.borderColor = '#FF4466';
+    window.selectedRight.style.background = '#FF4466';
+    setTimeout(() => {
+      if (selectedLeft) selectedLeft.style.borderColor = '#C9A8F5';
+      if (window.selectedRight) window.selectedRight.style.background = '#9B5DE5';
+      selectedLeft = null; window.selectedRight = null;
+    }, 800);
+    return;
+  }
+  selectedLeft = null; window.selectedRight = null;
+}
+
+// ===== QUICK CHECK (RW1) =====
+function quickCheck(el, opt) {
+  const correct = el.dataset.correct === 'true';
+  const fb = document.getElementById('rw1-feedback');
+  document.querySelectorAll('#page-5 .quiz-option').forEach(e => e.classList.add('disabled'));
+  if (correct) {
+    el.classList.add('correct');
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Tepat sekali! 3 baju dengan harga sama = 3x. Itulah aljabar! Kamu ngerti!';
+    addScore(10);
+  } else {
+    el.classList.add('wrong');
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Hmm, coba pikir lagi! Aljabar ada di mana-mana di kehidupan kita lho!';
+  }
+}
+
+function funTag(btn) {
+  btn.disabled = true;
+  document.getElementById('funtag-feedback').style.display = 'block';
+}
+
+// ===== QUICK QUIZ =====
+function quickQuiz(el, correct, qid) {
+  document.querySelectorAll(`[data-qid="${qid}"]`).forEach(e => {
+    e.classList.add('disabled');
+    e.onclick = null;
+  });
+  const fb = document.getElementById(qid + '-feedback');
+  fb.classList.add('show');
+  if (correct) {
+    el.classList.add('correct');
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '✅ Benar! Variabel adalah huruf yang mewakili nilai yang tidak diketahui!';
+    addScore(10);
+  } else {
+    el.classList.add('wrong');
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '❌ Bukan itu. Variabel harus berupa huruf yang mewakili nilai yang belum diketahui!';
+  }
+}
+
+// ===== KOEFISIEN KONSTANTA =====
+function checkKoeKon() {
+  const koe = parseInt(document.getElementById('koe-input').value);
+  const kon = parseInt(document.getElementById('kon-input').value);
+  const fb = document.getElementById('kk-feedback');
+  fb.classList.add('show');
+  if (koe === 5 && kon === 8) {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Sempurna! Koefisien = 5 (angka depan a) dan Konstanta = 8 (angka sendiri)!';
+    document.getElementById('koe-input').classList.add('correct');
+    document.getElementById('kon-input').classList.add('correct');
+    addScore(15);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Belum tepat. Dalam 5a + 8: koefisien adalah angka depan huruf (5), konstanta adalah angka sendiri (8).';
+  }
+}
+
+// ===== OPERATION CHECKS =====
+function checkMin1() {
+  const v = document.getElementById('min1-input').value.trim().toLowerCase().replace(/\s/g,'');
+  const fb = document.getElementById('min1-feedback');
+  fb.classList.add('show');
+  if (v === '6y') {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Benar! 10y − 4y = 6y. Keren!';
+    document.getElementById('min1-input').classList.add('correct');
+    addScore(10);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Ingat: 10 − 4 = 6, jadi 10y − 4y = 6y!';
+  }
+}
+
+// ===== OPERATION CHECKS =====
+function checkMul1() {
+  const v = document.getElementById('mul1-input').value.trim().toLowerCase().replace(/\s/g,'');
+  const fb = document.getElementById('mul1-feedback');
+  fb.classList.add('show');
+  if (v === '5x+10') {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Benar! 5×x + 5×2 = 5x + 10! Mantap!';
+    document.getElementById('mul1-input').classList.add('correct');
+    addScore(10);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Ingat sifat distributif: kalikan 5 ke setiap bagian dalam kurung. 5×x = 5x, dan 5×2 = 10!';
+  }
+}
+
+function checkDiv1() {
+  const v = document.getElementById('div1-input').value.trim().toLowerCase().replace(/\s/g,'');
+  const fb = document.getElementById('div1-feedback');
+  fb.classList.add('show');
+  if (v === '3y') {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Benar! 15 ÷ 5 = 3, jadi 15y ÷ 5 = 3y!';
+    document.getElementById('div1-input').classList.add('correct');
+    addScore(10);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Ingat: bagi koefisiennya! 15 ÷ 5 = 3, dan hurufnya tetap y. Jadi = 3y!';
+  }
+}
+
+// ===== EXAMPLE CHECKS =====
+function checkEx1() {
+  const v = document.getElementById('ex1-input').value.trim().toLowerCase().replace(/\s/g,'');
+  const fb = document.getElementById('ex1-feedback');
+  fb.classList.add('show');
+  if (v === '7a+7b') {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Sempurna! 5a+2a=7a dan 3b+4b=7b. Jadi 7a+7b! 🌟';
+    addScore(15);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Ingat: kelompokkan a dengan a, dan b dengan b! 5a+2a=7a, 3b+4b=7b.';
+  }
+}
+
+function checkEx2() {
+  const v = document.getElementById('ex2-input').value.trim().toLowerCase().replace(/\s/g,'');
+  const fb = document.getElementById('ex2-feedback');
+  fb.classList.add('show');
+  if (v === '6n+5') {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Tepat! 10n−4n=6n dan 8−3=5. Jadi 6n+5!';
+    addScore(15);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Buka kurung: 10n+8−4n−3. Kelompokkan: (10n−4n)+(8−3) = 6n+5.';
+  }
+}
+
+function checkEx3() {
+  const v = document.getElementById('ex3-input').value.trim().toLowerCase().replace(/\s/g,'');
+  const fb = document.getElementById('ex3-feedback');
+  fb.classList.add('show');
+  if (v === '6a+10') {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Benar! 2×3a=6a dan 2×5=10. Jadi 6a+10!';
+    addScore(15);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Kalikan 2 ke setiap bagian: 2×3a=6a, 2×5=10. Hasilnya 6a+10!';
+  }
+}
+
+function checkEx4() {
+  const v = document.getElementById('ex4-input').value.trim().toLowerCase().replace(/\s/g,'');
+  const fb = document.getElementById('ex4-feedback');
+  fb.classList.add('show');
+  if (v === '4y+3') {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Sempurna! 20÷5=4 dan 15÷5=3. Jadi 4y+3!';
+    addScore(15);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Bagi setiap suku dengan 5: 20y÷5=4y, 15÷5=3. Hasilnya 4y+3!';
+  }
+}
+
+// ===== MULTIPLE CHOICE QUIZ =====
+function ansQuiz(el, val, qid) {
+  const correct = correctAnswers[qid];
+  document.querySelectorAll(`[data-qid="${qid}"]`).forEach(e => {
+    e.classList.add('disabled');
+    e.onclick = null;
+  });
+  const fb = document.getElementById(qid + '-feedback');
+  fb.classList.add('show');
+  if (val === correct) {
+    el.classList.add('correct');
+    fb.className = 'feedback-box correct show';
+    const msgs = ['🎉 Benar! Bagus sekali!', '✅ Tepat! Kamu ngerti!', '🌟 Benar banget! Hebat!', '🎊 Mantap! Jawaban tepat!'];
+    fb.innerHTML = msgs[Math.floor(Math.random()*msgs.length)];
+    addScore(10);
+  } else {
+    el.classList.add('wrong');
+    document.querySelector(`[data-qid="${qid}"][data-val="${correct}"]`).classList.add('correct');
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '😊 Belum tepat kali ini. Jawaban yang benar sudah ditandai hijau. Yuk pelajari lagi!';
+  }
+}
+
+// ===== STAR QUIZ =====
+const starAnswers = {SQ1: true, SQ2: true, SQ3: true};
+let quizScoreCount = 0;
+
+function starQuiz(el, opt, qid, correct) {
+  const els = document.querySelectorAll(`#page-23 .card:nth-of-type(${qid === 'SQ1' ? 3 : qid === 'SQ2' ? 4 : 5}) .quiz-option`);
+  els.forEach(e => { e.classList.add('disabled'); e.onclick = null; });
+  const fb = document.getElementById(qid + '-feedback');
+  fb.classList.add('show');
+  if (correct) {
+    el.classList.add('correct');
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '⭐ Kamu dapat bintang!';
+    quizScoreCount++;
+    document.getElementById('quiz-score-display').textContent = quizScoreCount;
+    const stars = '⭐'.repeat(quizScoreCount) + '☆'.repeat(3 - quizScoreCount);
+    document.getElementById('star-display').textContent = stars;
+    addScore(20);
+  } else {
+    el.classList.add('wrong');
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '💪 Belum tepat. Tidak apa-apa, terus belajar!';
+  }
+}
+
+// ===== EQUATION CHECKS =====
+function checkEq(inputId, feedbackId, answer, hint) {
+  const v = parseFloat(document.getElementById(inputId).value);
+  const fb = document.getElementById(feedbackId);
+  fb.classList.add('show');
+  if (v === answer) {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🎉 Benar! x = ' + answer + ' Kamu jago!';
+    document.getElementById(inputId).classList.add('correct');
+    addScore(15);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Belum tepat. ' + hint;
+  }
+}
+
+function checkEq1() { checkEq('eq1-input','eq1-feedback',8,'x + 6 = 14 → x = 14 − 6 = 8'); }
+function checkEq2() { checkEq('eq2-input','eq2-feedback',13,'n − 4 = 9 → n = 9 + 4 = 13'); }
+function checkEq3() { checkEq('eq3-input','eq3-feedback',5,'4y = 20 → y = 20 ÷ 4 = 5'); }
+function checkEq4() { checkEq('eq4-input','eq4-feedback',4,'2a + 1 = 9 → 2a = 8 → a = 4'); }
+function checkEq5() { checkEq('eq5-input','eq5-feedback',7,'3p − 6 = 15 → 3p = 21 → p = 7'); }
+function checkEq6() {
+  const v = parseFloat(document.getElementById('eq6-input').value);
+  const fb = document.getElementById('eq6-feedback');
+  fb.classList.add('show');
+  if (v === 4) {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🌟 LUAR BIASA! 5q + 4 = 24 → 5q = 20 → q = 4! +10 poin bonus!';
+    document.getElementById('eq6-input').classList.add('correct');
+    addScore(25);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔 Coba: 5q + 4 = 24 → kurang 4 dari kedua sisi → 5q = 20 → q = ?';
+  }
+}
+
+function checkSt1() { checkEq('st1-input','st1-feedback',13,'x − 8 = 5 → x = 5 + 8 = 13 potong kue!'); }
+function checkSt2() { checkEq('st2-input','st2-feedback',5,'3p = 15 → p = 15 ÷ 3 = 5 bunga per baris!'); }
+
+function checkChallenge() {
+  const v = parseFloat(document.getElementById('ch1-input').value);
+  const fb = document.getElementById('ch1-feedback');
+  fb.classList.add('show');
+  if (v === 5) {
+    fb.className = 'feedback-box correct show';
+    fb.innerHTML = '🏆 HEBAT BANGET! Usia Adek = 5 tahun, Kaka = 15 tahun. Selisih 10 tahun. Benar!';
+    document.getElementById('ch1-input').classList.add('correct');
+    addScore(30);
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = '🤔  Ingat: 2x = 10 → x = 10 ÷ 2 = 5!';
+  }
+}
+
+// ===== REFLECTION =====
+function selectEmoji(btn, mood) {
+  document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const moods = {
+    '😟': '😟 Tidak apa-apa! Belajar itu butuh proses. Pelan-pelan pasti bisa!',
+    '😐': '😐 Oke oke! Besok coba lagi pasti lebih paham!',
+    '😊': '😊 Bagus! Kamu mulai menikmati aljabar nih!',
+    '😄': '😄 Senang mendengarnya! Terus semangat ya!',
+    '🤩': '🤩 WOW! Kamu bintang aljabar! Luar biasa!'
+  };
+  document.getElementById('emoji-comment').textContent = moods[mood] || '';
+}
+
+function checkReflect(el) {
+  document.querySelectorAll('#page-31 .quiz-option').forEach(e => {
+    e.classList.remove('correct');
+    e.style.borderColor = '#C9A8F5';
+  });
+  el.classList.add('correct');
+}
+
+// ===== CERTIFICATE =====
+function generateCert() {
+  const name = document.getElementById('name-input').value.trim() || 'Pelajar Hebat';
+  document.getElementById('cert-name-display').textContent = name + '! 🌸';
+}
+
+function setCertDate() {
+  const d = new Date();
+  document.getElementById('cert-date').textContent = d.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+}
+
+// ===== RESTART =====
+function restartAll() {
+  currentPage = 1;
+  score = 0;
+  document.getElementById('scoreChip').textContent = '⭐ 0 poin';
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-1').classList.add('active');
+  updateNav();
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', function() {
+  updateNav();
+  renderMath(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+});
+</script>
+</body>
+</html>
